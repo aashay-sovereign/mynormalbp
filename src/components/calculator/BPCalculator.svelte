@@ -137,11 +137,14 @@
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div class="space-y-2">
             <span class="text-mute text-[10px] font-mono uppercase tracking-[0.2em]">Estimated Healthy Range</span>
-            <div class="flex flex-wrap items-baseline gap-2">
-              <span class="text-4xl md:text-5xl font-bold tracking-tight text-ink">
-                {formatRange(result.systolicRange)} / {formatRange(result.diastolicRange)}
-              </span>
-              <span class="text-body text-base font-medium">mmHg</span>
+            <div class="flex flex-col gap-1">
+              <div class="flex flex-wrap items-baseline gap-2">
+                <span class="text-4xl md:text-5xl font-bold tracking-tight text-ink">
+                  {formatRange(result.systolicRange)} / {formatRange(result.diastolicRange)}
+                </span>
+                <span class="text-body text-base font-medium">mmHg</span>
+              </div>
+              <span class="text-mute text-[11px] font-medium tracking-wide">Systolic / Diastolic</span>
             </div>
           </div>
           
