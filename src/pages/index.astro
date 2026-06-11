@@ -1,11 +1,59 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import BPCalculator from '../components/calculator/BPCalculator.svelte';
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Blood Pressure Estimator | MyNormalBP">
+	<div class="relative overflow-hidden hero-gradient py-16 md:py-24 lg:py-32">
+		<div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+			<div class="flex flex-col w-full max-w-4xl mx-auto gap-12">
+				<!-- Hero Content -->
+				<div class="flex flex-col items-center text-center gap-6 w-full">
+					<div class="flex flex-col gap-4 w-full items-center">
+						<span class="font-mono text-[12px] uppercase tracking-widest text-primary/60">Research-Backed Estimation</span>
+						<h1 class="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-ink w-full max-w-3xl">
+							Estimate your healthy blood pressure range.
+						</h1>
+						<p class="text-lg md:text-xl text-body max-w-2xl leading-relaxed w-full">
+							A medically responsible, dataset-driven platform to see expected blood pressure ranges from birth through adulthood.
+						</p>
+					</div>
+					
+					<div class="flex flex-wrap justify-center gap-4 mt-2">
+						<div class="flex items-center gap-2 px-3 py-1 bg-white border border-hairline rounded-full shadow-sm">
+							<span class="w-2 h-2 bg-blue-500 rounded-full"></span>
+							<span class="text-[13px] font-medium text-body">Validated Datasets</span>
+						</div>
+						<div class="flex items-center gap-2 px-3 py-1 bg-white border border-hairline rounded-full shadow-sm">
+							<span class="w-2 h-2 bg-emerald-500 rounded-full"></span>
+							<span class="text-[13px] font-medium text-body">Peer Reviewed</span>
+						</div>
+					</div>
+				</div>
+
+				<!-- Calculator Container -->
+				<div class="w-full relative z-10">
+					<BPCalculator client:load />
+				</div>
+			</div>
+		</div>
+
+		<!-- Decorative bottom fade -->
+		<div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-canvas-soft to-transparent"></div>
+	</div>
+
+	<!-- Information Section -->
+	<section class="py-24 bg-white border-y border-hairline">
+		<div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+			<div class="max-w-3xl mx-auto">
+				<h2 class="text-3xl font-bold tracking-tight text-ink mb-6 text-center md:text-left">How our estimates work</h2>
+				<p class="text-lg text-body mb-8 text-center md:text-left">
+					Unlike generic calculators, MyNormalBP uses validated medical reference populations. We analyze your age, sex, height, and weight to find the statistical normal range based on peer-reviewed studies.
+				</p>
+				<p class="text-xs text-mute leading-relaxed border-l-2 border-hairline pl-4">
+					<strong>Medical Disclaimer:</strong> This tool provides statistical estimations based on population data. It is intended for educational purposes only and does not constitute medical diagnosis, advice, or treatment. Always consult with a healthcare professional for clinical assessments.
+				</p>
+			</div>
+		</div>
+	</section>
 </Layout>

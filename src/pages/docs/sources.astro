@@ -1,0 +1,62 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Data Sources | MyNormalBP" description="Detailed list of medical datasets and peer-reviewed studies used by the MyNormalBP estimation engine.">
+	<div class="max-w-7xl mx-auto px-sp-lg py-16 md:py-24 lg:py-32">
+		<div class="max-w-3xl">
+			<h1 class="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-ink mb-sp-xl">Medical Data Sources</h1>
+			<p class="text-lg md:text-xl text-body max-w-3xl leading-relaxed mb-sp-2xl">
+				Transparency is the foundation of MyNormalBP. Every estimation produced by our engine is traceable to a documented medical source, peer-reviewed study, or clinical guideline.
+			</p>
+
+			<div class="space-y-sp-3xl">
+				<section>
+					<h2 class="text-xl font-bold mb-sp-md pb-sp-xs border-b border-hairline">Neonatal & Infant Sources (0-12 Months)</h2>
+					<div class="space-y-sp-xl">
+						<div class="p-sp-lg bg-white border border-hairline rounded-md">
+							<h3 class="text-lg font-bold mb-sp-xs">Zubrow et al. (1995)</h3>
+							<p class="text-sm text-body mb-sp-md">"Determinants of blood pressure in infants admitted to neonatal intensive care units: a prospective multicenter study."</p>
+							<div class="grid grid-cols-2 gap-sp-md text-[13px]">
+								<div><span class="text-mute">Sample Size:</span> 608 infants</div>
+								<div><span class="text-mute">Variables:</span> GA, BW, PNA</div>
+							</div>
+						</div>
+						<div class="p-sp-lg bg-white border border-hairline rounded-md">
+							<h3 class="text-lg font-bold mb-sp-xs">Kent et al. (2007)</h3>
+							<p class="text-sm text-body mb-sp-md">"Normative blood pressure data in the early neonatal period." Focuses on healthy term neonates.</p>
+							<div class="grid grid-cols-2 gap-sp-md text-[13px]">
+								<div><span class="text-mute">Population:</span> 406 term infants</div>
+								<div><span class="text-mute">Metric:</span> Median observation</div>
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<section>
+					<h2 class="text-xl font-bold mb-sp-md pb-sp-xs border-b border-hairline">Pediatric & Adolescent Sources (1-18 Years)</h2>
+					<div class="p-sp-lg bg-white border border-hairline rounded-md">
+						<h3 class="text-lg font-bold mb-sp-xs">AAP 2017 Guidelines (Flynn et al.)</h3>
+						<p class="text-sm text-body mb-sp-md">"Clinical Practice Guideline for Screening and Management of High Blood Pressure in Children and Adolescents."</p>
+						<div class="grid grid-cols-2 gap-sp-md text-[13px]">
+							<div><span class="text-mute">Sample Size:</span> ~50,000 children</div>
+							<div><span class="text-mute">Method:</span> Quantile spline regression</div>
+						</div>
+					</div>
+				</section>
+
+				<section>
+					<h2 class="text-xl font-bold mb-sp-md pb-sp-xs border-b border-hairline">Adult Sources (18+ Years)</h2>
+					<div class="p-sp-lg bg-white border border-hairline rounded-md">
+						<h3 class="text-lg font-bold mb-sp-xs">NHANES (2021-2023)</h3>
+						<p class="text-sm text-body mb-sp-md">National Health and Nutrition Examination Survey. Provides the baseline for modern U.S. population averages.</p>
+						<div class="grid grid-cols-2 gap-sp-md text-[13px]">
+							<div><span class="text-mute">Source:</span> CDC / NIH</div>
+							<div><span class="text-mute">Metric:</span> Population medians</div>
+						</div>
+					</div>
+				</section>
+			</div>
+		</div>
+	</div>
+</Layout>

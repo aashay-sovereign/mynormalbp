@@ -1,0 +1,80 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Normal Blood Pressure by Age Chart | MyNormalBP" description="Comprehensive chart of normal blood pressure ranges for all ages, from neonates to seniors, based on clinical data.">
+	<div class="max-w-7xl mx-auto px-sp-lg py-16 md:py-24 lg:py-32">
+		<h1 class="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-ink mb-sp-md">Normal Blood Pressure by Age Chart</h1>
+		<p class="text-lg md:text-xl text-body max-w-3xl leading-relaxed mb-sp-2xl">
+			Blood pressure changes significantly across the human lifespan. This chart provides the 50th percentile (median) values for healthy individuals in various age groups.
+		</p>
+
+		<div class="space-y-sp-3xl">
+			<div class="overflow-x-auto border border-hairline rounded-md">
+				<table class="w-full text-left text-sm">
+					<thead class="bg-canvas-soft border-b border-hairline">
+						<tr>
+							<th class="p-sp-md font-semibold text-ink">Age Group</th>
+							<th class="p-sp-md font-semibold text-ink">Systolic (Median)</th>
+							<th class="p-sp-md font-semibold text-ink">Diastolic (Median)</th>
+							<th class="p-sp-md font-semibold text-ink">Category</th>
+						</tr>
+					</thead>
+					<tbody class="divide-y divide-hairline">
+						<tr>
+							<td class="p-sp-md font-medium text-ink">Newborn (1-3 Days)</td>
+							<td class="p-sp-md">65–70</td>
+							<td class="p-sp-md">45</td>
+							<td class="p-sp-md"><span class="px-sp-xs py-0.5 bg-canvas-soft border border-hairline rounded-full text-xs">Neonatal</span></td>
+						</tr>
+						<tr>
+							<td class="p-sp-md font-medium text-ink">Infant (6 Months)</td>
+							<td class="p-sp-md">91</td>
+							<td class="p-sp-md">52</td>
+							<td class="p-sp-md"><span class="px-sp-xs py-0.5 bg-canvas-soft border border-hairline rounded-full text-xs">Infant</span></td>
+						</tr>
+						<tr>
+							<td class="p-sp-md font-medium text-ink">Toddler (3 Years)</td>
+							<td class="p-sp-md">100</td>
+							<td class="p-sp-md">59</td>
+							<td class="p-sp-md"><span class="px-sp-xs py-0.5 bg-canvas-soft border border-hairline rounded-full text-xs">Pediatric</span></td>
+						</tr>
+						<tr>
+							<td class="p-sp-md font-medium text-ink">Child (10 Years)</td>
+							<td class="p-sp-md">111</td>
+							<td class="p-sp-md">72</td>
+							<td class="p-sp-md"><span class="px-sp-xs py-0.5 bg-canvas-soft border border-hairline rounded-full text-xs">Pediatric</span></td>
+						</tr>
+						<tr>
+							<td class="p-sp-md font-medium text-ink">Adult (18-39)</td>
+							<td class="p-sp-md">119</td>
+							<td class="p-sp-md">75</td>
+							<td class="p-sp-md"><span class="px-sp-xs py-0.5 bg-green-50 border border-green-100 text-green-700 rounded-full text-xs">Optimal</span></td>
+						</tr>
+						<tr>
+							<td class="p-sp-md font-medium text-ink">Senior (60+)</td>
+							<td class="p-sp-md">133</td>
+							<td class="p-sp-md">76</td>
+							<td class="p-sp-md"><span class="px-sp-xs py-0.5 bg-amber-50 border border-amber-100 text-amber-700 rounded-full text-xs">Age-Adjusted</span></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-sp-xl">
+				<div class="space-y-sp-md">
+					<h2 class="text-xl font-bold">How age affects blood pressure</h2>
+					<p class="text-sm text-body leading-relaxed">
+						As we age, our blood vessels naturally lose some of their elasticity. This process, known as arterial stiffening, typically leads to a gradual increase in systolic blood pressure. For children, blood pressure increases as a function of growth in height and weight.
+					</p>
+				</div>
+				<div class="space-y-sp-md">
+					<h2 class="text-xl font-bold">Why the range matters</h2>
+					<p class="text-sm text-body leading-relaxed">
+						A single reading is rarely sufficient for a diagnosis. Doctors look at trends over time. MyNormalBP helps you understand where you sit relative to the population median, but your personal "ideal" may vary based on your medical history.
+					</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</Layout>

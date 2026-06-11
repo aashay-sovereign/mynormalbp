@@ -1,0 +1,70 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Pediatric Blood Pressure Chart | MyNormalBP" description="Official AAP 2017 pediatric blood pressure charts by age, sex, and height percentile.">
+	<div class="max-w-7xl mx-auto px-sp-lg py-16 md:py-24 lg:py-32">
+		<h1 class="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-ink mb-sp-md">Pediatric Blood Pressure Chart</h1>
+		<p class="text-lg md:text-xl text-body max-w-3xl leading-relaxed mb-sp-2xl">
+			Pediatric blood pressure is measured differently than adult BP. It depends on a child's age, biological sex, and height percentile.
+		</p>
+
+		<div class="space-y-sp-3xl">
+			<section class="p-sp-xl bg-canvas-soft-2 border border-hairline rounded-lg">
+				<h2 class="text-xl font-bold mb-sp-md">Understanding the 2017 AAP Guidelines</h2>
+				<p class="text-sm text-body leading-relaxed mb-sp-md">
+					In 2017, the American Academy of Pediatrics updated its guidelines to simplify screening. For children under 13, hypertension is defined based on percentiles:
+				</p>
+				<ul class="list-disc list-inside space-y-2 text-sm text-body">
+					<li><strong class="text-ink">Normal:</strong> Less than the 90th percentile.</li>
+					<li><strong class="text-ink">Elevated:</strong> 90th to 95th percentile.</li>
+					<li><strong class="text-ink">Stage 1 Hypertension:</strong> 95th percentile to 95th + 12 mmHg.</li>
+					<li><strong class="text-ink">Stage 2 Hypertension:</strong> 95th percentile + 12 mmHg or higher.</li>
+				</ul>
+			</section>
+
+			<div class="space-y-sp-md">
+				<h2 class="text-2xl font-bold">Simplified Screening Table (Male)</h2>
+				<div class="overflow-x-auto border border-hairline rounded-md">
+					<table class="w-full text-left text-sm">
+						<thead class="bg-canvas-soft border-b border-hairline">
+							<tr>
+								<th class="p-sp-md font-semibold text-ink">Age (Years)</th>
+								<th class="p-sp-md font-semibold text-ink">5th Ht % (90th BP)</th>
+								<th class="p-sp-md font-semibold text-ink">50th Ht % (90th BP)</th>
+								<th class="p-sp-md font-semibold text-ink">95th Ht % (90th BP)</th>
+							</tr>
+						</thead>
+						<tbody class="divide-y divide-hairline">
+							<tr>
+								<td class="p-sp-md font-medium text-ink">3</td>
+								<td class="p-sp-md">100/59</td>
+								<td class="p-sp-md">104/63</td>
+								<td class="p-sp-md">108/66</td>
+							</tr>
+							<tr>
+								<td class="p-sp-md font-medium text-ink">6</td>
+								<td class="p-sp-md">105/66</td>
+								<td class="p-sp-md">109/70</td>
+								<td class="p-sp-md">112/73</td>
+							</tr>
+							<tr>
+								<td class="p-sp-md font-medium text-ink">10</td>
+								<td class="p-sp-md">111/72</td>
+								<td class="p-sp-md">115/76</td>
+								<td class="p-sp-md">119/79</td>
+							</tr>
+							<tr>
+								<td class="p-sp-md font-medium text-ink">12</td>
+								<td class="p-sp-md">115/74</td>
+								<td class="p-sp-md">119/79</td>
+								<td class="p-sp-md">123/82</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<p class="text-xs text-mute italic">*Values derived from AAP 2017 Table 4. Values represent the 90th percentile threshold.*</p>
+			</div>
+		</div>
+	</div>
+</Layout>

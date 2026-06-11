@@ -1,0 +1,96 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Data Audit | MyNormalBP" description="A traceability matrix mapping blood pressure estimations to their specific medical source records.">
+	<div class="max-w-7xl mx-auto px-sp-lg py-16 md:py-24 lg:py-32">
+		<div class="max-w-4xl">
+			<h1 class="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-ink mb-sp-xl">Data Audit Log</h1>
+			<p class="text-lg md:text-xl text-body max-w-3xl leading-relaxed mb-sp-2xl">
+				Every blood pressure value estimated by MyNormalBP is traceable to a specific medical record or regression model. Below is our traceability matrix.
+			</p>
+
+			<div class="space-y-sp-3xl">
+				<section>
+					<h2 class="text-xl font-bold mb-sp-md">1. Neonatal Sample Values</h2>
+					<div class="overflow-x-auto border border-hairline rounded-md">
+						<table class="w-full text-left text-sm">
+							<thead class="bg-canvas-soft border-b border-hairline">
+								<tr>
+									<th class="p-sp-sm font-semibold text-ink">Age</th>
+									<th class="p-sp-sm font-semibold text-ink">Population</th>
+									<th class="p-sp-sm font-semibold text-ink">SBP (mmHg)</th>
+									<th class="p-sp-sm font-semibold text-ink">DBP (mmHg)</th>
+									<th class="p-sp-sm font-semibold text-ink">Source</th>
+								</tr>
+							</thead>
+							<tbody class="divide-y divide-hairline">
+								<tr>
+									<td class="p-sp-sm">Day 1</td>
+									<td class="p-sp-sm">Term</td>
+									<td class="p-sp-sm">65</td>
+									<td class="p-sp-sm">45</td>
+									<td class="p-sp-sm text-link">Kent (2007)</td>
+								</tr>
+								<tr>
+									<td class="p-sp-sm">Day 4</td>
+									<td class="p-sp-sm">Term</td>
+									<td class="p-sp-sm">70</td>
+									<td class="p-sp-sm">46</td>
+									<td class="p-sp-sm text-link">Kent (2007)</td>
+								</tr>
+								<tr>
+									<td class="p-sp-sm">Day 28</td>
+									<td class="p-sp-sm">Term</td>
+									<td class="p-sp-sm">80</td>
+									<td class="p-sp-sm">55</td>
+									<td class="p-sp-sm text-link">Dionne (2012)</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</section>
+
+				<section>
+					<h2 class="text-xl font-bold mb-sp-md">2. Adult Population Medians</h2>
+					<div class="overflow-x-auto border border-hairline rounded-md">
+						<table class="w-full text-left text-sm">
+							<thead class="bg-canvas-soft border-b border-hairline">
+								<tr>
+									<th class="p-sp-sm font-semibold text-ink">Age Group</th>
+									<th class="p-sp-sm font-semibold text-ink">Sex</th>
+									<th class="p-sp-sm font-semibold text-ink">Median SBP</th>
+									<th class="p-sp-sm font-semibold text-ink">Median DBP</th>
+									<th class="p-sp-sm font-semibold text-ink">Source</th>
+								</tr>
+							</thead>
+							<tbody class="divide-y divide-hairline">
+								<tr>
+									<td class="p-sp-sm">18-39</td>
+									<td class="p-sp-sm">Male</td>
+									<td class="p-sp-sm">119</td>
+									<td class="p-sp-sm">75</td>
+									<td class="p-sp-sm text-link">NHSR No. 35</td>
+								</tr>
+								<tr>
+									<td class="p-sp-sm">18-39</td>
+									<td class="p-sp-sm">Female</td>
+									<td class="p-sp-sm">110</td>
+									<td class="p-sp-sm">70</td>
+									<td class="p-sp-sm text-link">NHSR No. 35</td>
+								</tr>
+								<tr>
+									<td class="p-sp-sm">60+</td>
+									<td class="p-sp-sm">Male</td>
+									<td class="p-sp-sm">133</td>
+									<td class="p-sp-sm">76</td>
+									<td class="p-sp-sm text-link">NHSR No. 35</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</section>
+			</div>
+		</div>
+	</div>
+</Layout>

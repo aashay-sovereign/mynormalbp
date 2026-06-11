@@ -12,6 +12,11 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^6.4.4"
+    "@astrojs/svelte": "^8.1.2",
+    "@tailwindcss/vite": "^4.3.0",
+    "astro": "^6.4.4",
+    "svelte": "^5.56.3",
+    "tailwindcss": "^4.3.0",
+    "zod": "^4.4.3"
   }
 }

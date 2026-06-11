@@ -1,3 +1,17 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const { 
+	title = "MyNormalBP | Research-Backed Blood Pressure Estimation",
+	description = "Estimate your healthy blood pressure range using validated medical data from birth through adulthood."
+} = Astro.props;
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
@@ -6,18 +20,89 @@
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		
+		<!-- SEO -->
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={Astro.url} />
+
+		<!-- Fonts (Inter as fallback for Geist) -->
+		<link rel="preconnect" href="https://rsms.me/">
+		<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
 	</head>
-	<body>
-		<slot />
+	<body class="min-h-screen flex flex-col bg-canvas-soft text-ink">
+		<header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-hairline h-16">
+			<nav class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 flex items-center justify-between h-full">
+				<div class="flex items-center gap-8">
+					<a href="/" class="flex items-center gap-2 no-underline">
+						<div class="w-8 h-8 bg-primary rounded-sm flex items-center justify-center">
+							<span class="text-white font-bold text-lg">B</span>
+						</div>
+						<span class="font-bold text-xl tracking-tight text-ink">MyNormalBP</span>
+					</a>
+					<div class="hidden md:flex items-center gap-6">
+						<a href="/normal-blood-pressure-by-age" class="text-body hover:text-ink text-sm transition-colors no-underline">Charts</a>
+						<a href="/blood-pressure-percentiles" class="text-body hover:text-ink text-sm transition-colors no-underline">Percentiles</a>
+						<a href="/docs/sources" class="text-body hover:text-ink text-sm transition-colors no-underline">Data Sources</a>
+					</div>
+				</div>
+				<div class="flex items-center gap-4">
+					<a href="/#calculator" class="bg-primary text-white text-[13px] font-medium px-4 h-8 flex items-center rounded-full hover:opacity-90 transition-opacity no-underline">
+						Start Estimating
+					</a>
+				</div>
+			</nav>
+		</header>
+
+		<main class="flex-grow">
+			<slot />
+		</main>
+
+		<footer class="bg-white border-t border-hairline py-16">
+			<div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+				<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-12">
+					<div class="col-span-2 lg:col-span-1">
+						<a href="/" class="flex items-center gap-sp-xs no-underline mb-sp-md">
+							<div class="w-6 h-6 bg-primary rounded-xs flex items-center justify-center">
+								<span class="text-white font-bold text-xs">B</span>
+							</div>
+							<span class="font-bold text-lg tracking-tight text-ink">MyNormalBP</span>
+						</a>
+						<p class="text-mute text-[13px] leading-relaxed max-w-xs">
+							Research-backed blood pressure estimation based on peer-reviewed medical datasets. Not medical advice.
+						</p>
+					</div>
+					<div>
+						<h4 class="text-ink text-[13px] font-semibold mb-sp-md">Resources</h4>
+						<ul class="list-none p-0 flex flex-col gap-sp-xs">
+							<li><a href="/normal-blood-pressure-by-age" class="text-mute hover:text-ink text-[13px] no-underline">BP by Age</a></li>
+							<li><a href="/pediatric-blood-pressure-chart" class="text-mute hover:text-ink text-[13px] no-underline">Pediatric Chart</a></li>
+							<li><a href="/infant-blood-pressure-chart" class="text-mute hover:text-ink text-[13px] no-underline">Infant Chart</a></li>
+						</ul>
+					</div>
+					<div>
+						<h4 class="text-ink text-[13px] font-semibold mb-sp-md">Trust</h4>
+						<ul class="list-none p-0 flex flex-col gap-sp-xs">
+							<li><a href="/docs/sources" class="text-mute hover:text-ink text-[13px] no-underline">Data Sources</a></li>
+							<li><a href="/docs/data-audit" class="text-mute hover:text-ink text-[13px] no-underline">Data Audit</a></li>
+						</ul>
+					</div>
+					<div>
+						<h4 class="text-ink text-[13px] font-semibold mb-sp-md">Legal</h4>
+						<ul class="list-none p-0 flex flex-col gap-sp-xs">
+							<li><a href="/disclaimer" class="text-mute hover:text-ink text-[13px] no-underline">Medical Disclaimer</a></li>
+						</ul>
+					</div>
+				</div>
+				<div class="mt-sp-4xl pt-sp-lg border-t border-hairline flex flex-col md:flex-row justify-between gap-sp-md">
+					<p class="text-mute text-[12px]">© {new Date().getFullYear()} MyNormalBP. Built for transparency.</p>
+					<div class="flex items-center gap-sp-md">
+						<span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+						<span class="text-mute text-[12px]">Systems Operational</span>
+					</div>
+				</div>
+			</div>
+		</footer>
 	</body>
 </html>
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
