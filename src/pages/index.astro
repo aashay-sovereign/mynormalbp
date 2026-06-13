@@ -13,8 +13,8 @@ const faqs = [
     answer: "A <strong>normal pulse rate</strong> for resting adults typically ranges from <strong>60 to 100 beats per minute (bpm)</strong>. A <strong>normal pulse rate for a woman</strong> is often slightly higher than for a man. While a <strong>90 pulse rate</strong> is within the normal resting range, a pulse of <strong>120 beats per minute</strong> at rest is considered high (tachycardia) and should be evaluated by a professional."
   },
   {
-    question: "How do normal blood pressure and pulse change with age?",
-    answer: "Blood pressure tends to increase as you age due to arterial stiffening, while resting heart rates often decrease from infancy to adulthood. For example, a <strong>normal pulse by age</strong> for a newborn is much higher (100–160 bpm) than for an adult. Our tool helps you identify the <strong>normal BP as per age</strong> using validated medical datasets."
+    question: "How do normal blood pressure and pulse change from age 0 to 100?",
+    answer: "Blood pressure tends to increase as you age due to arterial stiffening, while resting heart rates often decrease from infancy to adulthood. Our tool helps you identify the <strong>normal BP as per age</strong> across the full spectrum of <strong>normal BP for ages 0–100</strong> using validated medical datasets."
   },
   {
     question: "Is 120/90 or 140/90 blood pressure normal?",
@@ -46,7 +46,7 @@ const jsonLd = {
 
 <Layout 
 	title="Normal BP: Find Your Healthy Blood Pressure & Pulse Range | MyNormalBP"
-	description="What is normal BP for you? Estimate your normal BP range and normal pulse for women, men, and children using research-backed medical data."
+	description="Find normal BP for ages 0-100. Estimate your healthy blood pressure range and pulse for infants, children, and adults using research-backed medical data."
 >
 	<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
@@ -61,19 +61,23 @@ const jsonLd = {
 							Normal BP: Find your healthy range.
 						</h1>
 						<p class="text-lg md:text-xl text-body max-w-2xl leading-relaxed w-full">
-							A medically responsible, dataset-driven platform to see expected <strong>normal BP</strong> and <strong>normal pulse</strong> ranges from birth through adulthood.
+							A medically responsible, dataset-driven platform to see expected <strong>normal BP</strong> and <strong>normal pulse</strong> ranges from birth (age 0) through 100+ years.
 						</p>
 					</div>
 					
 					<div class="flex flex-wrap justify-center gap-4 mt-2">
-						<div class="flex items-center gap-2 px-3 py-1 bg-white border border-hairline rounded-full shadow-sm">
+						<a href="/normal-blood-pressure-by-age" class="flex items-center gap-2 px-3 py-1 bg-white border border-hairline rounded-full shadow-sm hover:border-primary transition-colors no-underline">
 							<span class="w-2 h-2 bg-blue-500 rounded-full"></span>
-							<span class="text-[13px] font-medium text-body">Validated Datasets</span>
-						</div>
-						<div class="flex items-center gap-2 px-3 py-1 bg-white border border-hairline rounded-full shadow-sm">
+							<span class="text-[13px] font-medium text-body">BP by Age Charts</span>
+						</a>
+						<a href="/blood-pressure-percentiles" class="flex items-center gap-2 px-3 py-1 bg-white border border-hairline rounded-full shadow-sm hover:border-primary transition-colors no-underline">
 							<span class="w-2 h-2 bg-emerald-500 rounded-full"></span>
-							<span class="text-[13px] font-medium text-body">Peer Reviewed</span>
-						</div>
+							<span class="text-[13px] font-medium text-body">Growth Percentiles</span>
+						</a>
+						<a href="/about" class="flex items-center gap-2 px-3 py-1 bg-white border border-hairline rounded-full shadow-sm hover:border-primary transition-colors no-underline">
+							<span class="w-2 h-2 bg-amber-500 rounded-full"></span>
+							<span class="text-[13px] font-medium text-body">About Our Data</span>
+						</a>
 					</div>
 				</div>
 
@@ -92,10 +96,10 @@ const jsonLd = {
 	<section class="py-24 bg-white border-y border-hairline">
 		<div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
 			<div class="max-w-3xl mx-auto prose prose-slate">
-				<h2 class="text-3xl font-bold tracking-tight text-ink mb-6">Normal BP: Understanding Your Healthy Blood Pressure Range</h2>
+				<h2 class="text-3xl font-bold tracking-tight text-ink mb-6">Normal BP: Understanding Healthy Blood Pressure from 0 to 100 Years of Age</h2>
 				
 				<p class="text-lg text-body mb-6">
-					Maintaining a healthy cardiovascular system starts with understanding your vitals. Many people ask, "<strong>what is normal BP</strong>?" or seek their specific <strong>normal BP range</strong>. Our research-backed estimator helps you find your <strong>normal BP</strong> and <strong>normal pulse</strong> using validated medical datasets.
+					Maintaining a healthy cardiovascular system starts with understanding your vitals at every stage of life. Our database provides a comprehensive look at what is considered a <strong>normal BP for every stage of life, from age 0 to 100</strong>. Many people ask, "<strong>what is normal BP</strong>?" or seek their specific <strong>normal BP range</strong>. Our research-backed estimator helps you find your <strong>normal BP</strong> and <strong>normal pulse</strong> using validated medical datasets.
 				</p>
 
 				<h3 class="text-2xl font-semibold text-ink mt-12 mb-4">What is Normal BP?</h3>
