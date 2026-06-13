@@ -1,9 +1,55 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import BPCalculator from '../components/calculator/BPCalculator.svelte';
+import FAQ from '../components/shared/FAQ.svelte';
+
+const faqs = [
+  {
+    question: "What is a normal blood pressure reading?",
+    answer: "For most adults, a normal blood pressure reading is less than <strong>120/80 mmHg</strong>. The systolic (top) number should be below 120, and the diastolic (bottom) number should be below 80. While <strong>normal BP for females</strong> can sometimes be slightly lower than for males, the general clinical threshold for health remains the same across genders."
+  },
+  {
+    question: "What is a normal resting pulse rate?",
+    answer: "A <strong>normal pulse rate</strong> for resting adults typically ranges from <strong>60 to 100 beats per minute (bpm)</strong>. A <strong>normal pulse rate for a woman</strong> is often slightly higher than for a man. While a <strong>90 pulse rate</strong> is within the normal resting range, a pulse of <strong>120 beats per minute</strong> at rest is considered high (tachycardia) and should be evaluated by a professional."
+  },
+  {
+    question: "How do normal blood pressure and pulse change with age?",
+    answer: "Blood pressure tends to increase as you age due to arterial stiffening, while resting heart rates often decrease from infancy to adulthood. For example, a <strong>normal pulse by age</strong> for a newborn is much higher (100–160 bpm) than for an adult. Our tool helps you identify the <strong>normal BP as per age</strong> using validated medical datasets."
+  },
+  {
+    question: "Is 120/90 or 140/90 blood pressure normal?",
+    answer: "No, these readings are not considered normal. A reading of <strong>120/90</strong> is categorized as Stage 1 Hypertension because the diastolic pressure (90) is elevated. Readings like <strong>140/90</strong> or <strong>147 high blood pressure</strong> are considered Stage 2 Hypertension and require medical consultation."
+  },
+  {
+    question: "What is the blood pressure 'danger zone'?",
+    answer: "The <strong>danger zone of BP</strong> is known as a Hypertensive Crisis, defined as readings of <strong>180/120 mmHg</strong> or higher. If you reach this level, seek emergency medical care immediately. You should not attempt to <strong>bring your BP down quickly</strong> at home, as rapid drops can be dangerous without medical supervision."
+  },
+  {
+    question: "What level of BP is safe and healthy?",
+    answer: "A <strong>safe level of BP</strong> is consistently below 120/80 mmHg. Maintaining this range significantly reduces the risk of heart disease and stroke. Readings between <strong>72 to 80</strong> for pulse rate are also considered a very healthy normal pulse for most resting adults."
+  }
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(faq => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.answer.replace(/<\/?[^>]+(>|$)/g, "")
+    }
+  }))
+};
 ---
 
-<Layout title="Blood Pressure Estimator | MyNormalBP">
+<Layout 
+	title="Normal BP: Find Your Healthy Blood Pressure & Pulse Range | MyNormalBP"
+	description="What is normal BP for you? Estimate your normal BP range and normal pulse for women, men, and children using research-backed medical data."
+>
+	<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
 	<div class="relative overflow-hidden hero-gradient py-16 md:py-24 lg:py-32">
 		<div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
 			<div class="flex flex-col w-full max-w-4xl mx-auto gap-12">
@@ -12,10 +58,10 @@ import BPCalculator from '../components/calculator/BPCalculator.svelte';
 					<div class="flex flex-col gap-4 w-full items-center">
 						<span class="font-mono text-[12px] uppercase tracking-widest text-primary/60">Research-Backed Estimation</span>
 						<h1 class="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-ink w-full max-w-3xl">
-							Estimate your healthy blood pressure range.
+							Normal BP: Find your healthy range.
 						</h1>
 						<p class="text-lg md:text-xl text-body max-w-2xl leading-relaxed w-full">
-							A medically responsible, dataset-driven platform to see expected blood pressure ranges from birth through adulthood.
+							A medically responsible, dataset-driven platform to see expected <strong>normal BP</strong> and <strong>normal pulse</strong> ranges from birth through adulthood.
 						</p>
 					</div>
 					
@@ -42,18 +88,64 @@ import BPCalculator from '../components/calculator/BPCalculator.svelte';
 		<div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-canvas-soft to-transparent"></div>
 	</div>
 
-	<!-- Information Section -->
+	<!-- SEO Content Section -->
 	<section class="py-24 bg-white border-y border-hairline">
 		<div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
-			<div class="max-w-3xl mx-auto">
-				<h2 class="text-3xl font-bold tracking-tight text-ink mb-6 text-center md:text-left">How our estimates work</h2>
-				<p class="text-lg text-body mb-8 text-center md:text-left">
-					Unlike generic calculators, MyNormalBP uses validated medical reference populations. We analyze your age, sex, height, and weight to find the statistical normal range based on peer-reviewed studies.
+			<div class="max-w-3xl mx-auto prose prose-slate">
+				<h2 class="text-3xl font-bold tracking-tight text-ink mb-6">Normal BP: Understanding Your Healthy Blood Pressure Range</h2>
+				
+				<p class="text-lg text-body mb-6">
+					Maintaining a healthy cardiovascular system starts with understanding your vitals. Many people ask, "<strong>what is normal BP</strong>?" or seek their specific <strong>normal BP range</strong>. Our research-backed estimator helps you find your <strong>normal BP</strong> and <strong>normal pulse</strong> using validated medical datasets.
 				</p>
-				<p class="text-xs text-mute leading-relaxed border-l-2 border-hairline pl-4">
-					<strong>Medical Disclaimer:</strong> This tool provides statistical estimations based on population data. It is intended for educational purposes only and does not constitute medical diagnosis, advice, or treatment. Always consult with a healthcare professional for clinical assessments.
+
+				<h3 class="text-2xl font-semibold text-ink mt-12 mb-4">What is Normal BP?</h3>
+				<p class="text-body mb-6">
+					Blood pressure measures the force of your blood against the walls of your arteries. It is recorded with two numbers: systolic (during a heartbeat) and diastolic (between heartbeats). A <strong>normal bp range</strong> is typically considered around 120/80 mmHg for adults, but this can fluctuate based on lifestyle and physiology. Using our tool, you can see how your <strong>normal bp</strong> might differ from others based on population data.
+				</p>
+
+				<h3 class="text-2xl font-semibold text-ink mt-12 mb-4">Normal BP for Women vs. Men</h3>
+				<p class="text-body mb-6">
+					Sex at birth plays a significant role in cardiovascular health. The <strong>normal BP for women</strong> may differ slightly from men due to hormonal factors and average body size. It is essential to monitor the <strong>normal BP range for women</strong> throughout different stages of life, including pregnancy and menopause. Similarly, the <strong>normal BP for men</strong> provides a benchmark for cardiovascular fitness and potential risks like hypertension.
+				</p>
+
+				<h3 class="text-2xl font-semibold text-ink mt-12 mb-4">Normal BP for Children and Infants</h3>
+				<p class="text-body mb-6">
+					Pediatric health requires specialized ranges. For example, a <strong>normal BP for 3 year old</strong> children is significantly lower than that of an adult. As children grow, their cardiovascular systems develop rapidly. By the time they reach school age, the <strong>normal BP for 5 year old</strong> children shifts again. Our calculator utilizes peer-reviewed pediatric data to ensure parents and caregivers can see the expected statistical <strong>normal bp range</strong> for their little ones.
+				</p>
+
+				<h3 class="text-2xl font-semibold text-ink mt-12 mb-4">Normal Pulse: Tracking Your Heart Rate</h3>
+				<p class="text-body mb-6">
+					Your pulse, or heart rate, is the number of times your heart beats per minute (bpm). A <strong>normal pulse</strong> for a resting adult typically falls between 60 and 100 bpm. However, a <strong>normal pulse rate</strong> can be lower for athletes or higher during stress. 
+				</p>
+				<p class="text-body mb-6">
+					When people ask, "<strong>What is normal pulse rate for a women</strong>?" they often find that women tend to have a slightly higher resting heart rate than men. A <strong>normal pulse range</strong> is a vital indicator of how efficiently your heart is working. Whether you are checking your <strong>normal pulse rate</strong> after a workout or at rest, understanding these benchmarks is key to long-term health.
+				</p>
+
+				<h3 class="text-2xl font-semibold text-ink mt-12 mb-4">Why Use the MyNormalBP Estimator?</h3>
+				<p class="text-body mb-6">
+					Instead of relying on generic charts, our platform provides a personalized look at your <strong>normal BP</strong> and heart rate. By inputting your age, sex, height, and weight, you receive a <strong>normal bp range</strong> based on populations similar to you. This "dataset-driven" approach offers more context than a simple "one size fits all" number.
+				</p>
+
+				<div class="mt-12 p-6 bg-canvas-soft rounded-lg border border-hairline">
+					<p class="text-sm text-mute leading-relaxed italic">
+						<strong>Medical Disclaimer:</strong> While knowing your <strong>normal BP range</strong> and pulse is helpful, this tool is for educational purposes. Always consult with a healthcare professional for a formal diagnosis or medical advice regarding your cardiovascular health.
+					</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- How it works Section -->
+	<section class="py-24 bg-canvas-soft border-b border-hairline">
+		<div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+			<div class="max-w-3xl mx-auto">
+				<h2 class="text-3xl font-bold tracking-tight text-ink mb-6">How our estimates work</h2>
+				<p class="text-lg text-body mb-8">
+					Unlike generic calculators, MyNormalBP uses validated medical reference populations. We analyze your age, sex, height, and weight to find the statistical normal range based on peer-reviewed studies.
 				</p>
 			</div>
 		</div>
 	</section>
+
+	<FAQ client:load {faqs} />
 </Layout>

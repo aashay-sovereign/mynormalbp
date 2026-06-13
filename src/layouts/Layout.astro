@@ -4,12 +4,22 @@ import '../styles/global.css';
 interface Props {
 	title?: string;
 	description?: string;
+	ogTitle?: string;
+	ogDescription?: string;
+	ogImage?: string;
+	ogType?: string;
 }
 
 const { 
-	title = "MyNormalBP | Research-Backed Blood Pressure Estimation",
-	description = "Estimate your healthy blood pressure range using validated medical data from birth through adulthood."
+	title = "Normal BP: Research-Backed Blood Pressure & Pulse Estimator | MyNormalBP",
+	description = "Find your normal BP and pulse range using validated medical data. Estimate healthy blood pressure for women, men, and children of all ages.",
+	ogTitle,
+	ogDescription,
+	ogImage = "/apple-touch-icon.png",
+	ogType = "website"
 } = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://mynormalbp.com");
 ---
 
 <!doctype html>
@@ -17,14 +27,33 @@ const {
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
+		<link rel="shortcut icon" href="/favicon.ico" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+		<meta name="apple-mobile-web-app-title" content="Normal" />
+		<link rel="manifest" href="/site.webmanifest" />
 		<meta name="generator" content={Astro.generator} />
 		
-		<!-- SEO -->
+		<!-- Primary Meta Tags -->
 		<title>{title}</title>
+		<meta name="title" content={title} />
 		<meta name="description" content={description} />
-		<link rel="canonical" href={Astro.url} />
+		<link rel="canonical" href={canonicalURL} />
+
+		<!-- Open Graph / Facebook -->
+		<meta property="og:type" content={ogType} />
+		<meta property="og:url" content={canonicalURL} />
+		<meta property="og:title" content={ogTitle || title} />
+		<meta property="og:description" content={ogDescription || description} />
+		<meta property="og:image" content={new URL(ogImage, canonicalURL)} />
+
+		<!-- Twitter -->
+		<meta property="twitter:card" content="summary_large_image" />
+		<meta property="twitter:url" content={canonicalURL} />
+		<meta property="twitter:title" content={ogTitle || title} />
+		<meta property="twitter:description" content={ogDescription || description} />
+		<meta property="twitter:image" content={new URL(ogImage, canonicalURL)} />
 
 		<!-- Fonts (Inter as fallback for Geist) -->
 		<link rel="preconnect" href="https://rsms.me/">
@@ -35,9 +64,7 @@ const {
 			<nav class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 flex items-center justify-between h-full">
 				<div class="flex items-center gap-8">
 					<a href="/" class="flex items-center gap-2 no-underline">
-						<div class="w-8 h-8 bg-primary rounded-sm flex items-center justify-center">
-							<span class="text-white font-bold text-lg">B</span>
-						</div>
+						<img src="/favicon.svg" alt="MyNormalBP Logo" class="w-8 h-8" />
 						<span class="font-bold text-xl tracking-tight text-ink">MyNormalBP</span>
 					</a>
 					<div class="hidden md:flex items-center gap-6">
@@ -63,9 +90,7 @@ const {
 				<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-12">
 					<div class="col-span-2 lg:col-span-1">
 						<a href="/" class="flex items-center gap-sp-xs no-underline mb-sp-md">
-							<div class="w-6 h-6 bg-primary rounded-xs flex items-center justify-center">
-								<span class="text-white font-bold text-xs">B</span>
-							</div>
+							<img src="/favicon.svg" alt="MyNormalBP Logo" class="w-6 h-6" />
 							<span class="font-bold text-lg tracking-tight text-ink">MyNormalBP</span>
 						</a>
 						<p class="text-mute text-[13px] leading-relaxed max-w-xs">
