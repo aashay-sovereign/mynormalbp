@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout 
+	title="500: Server Error | MyNormalBP" 
+	description="We're experiencing a technical issue. Please try again later or return to the MyNormalBP homepage."
+>
+	<div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-24 md:py-32 lg:py-48 flex flex-col items-center text-center">
+		<span class="font-mono text-[12px] uppercase tracking-widest text-primary/60 mb-4">Error 500</span>
+		<h1 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-ink mb-6">
+			Something went wrong.
+		</h1>
+		<p class="text-lg text-body max-w-xl mb-12 leading-relaxed">
+			We're experiencing a technical issue on our end. Our team has been notified. Please try refreshing the page or come back in a few minutes.
+		</p>
+		
+		<div class="flex flex-wrap justify-center gap-4">
+			<a href="/" class="bg-primary text-white px-6 py-3 rounded-full font-medium hover:opacity-90 transition-opacity no-underline">
+				Go to Home
+			</a>
+			<a href="/contact" class="bg-white border border-hairline text-ink px-6 py-3 rounded-full font-medium hover:bg-canvas-soft transition-colors no-underline">
+				Report an Issue
+			</a>
+		</div>
+	</div>
+</Layout>
