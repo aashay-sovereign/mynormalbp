@@ -2,6 +2,7 @@
   import { estimateBP, type BPResult, type UserInput } from '../../utils/bp-engine';
   import { UserInputSchema } from '../../utils/bp-engine/schema';
   import { estimatePulse, type PulseResult } from '../../utils/pulse-engine';
+  import MedicalSupportSection from './MedicalSupportSection.svelte';
 
   let ageValue = 30;
   let ageUnit: 'days' | 'weeks' | 'months' | 'years' = 'years';
@@ -234,6 +235,9 @@
             </p>
           </div>
         </div>
+
+        <!-- Medical Support Section -->
+        <MedicalSupportSection />
       </div>
     {:else}
       <div class="relative z-10 py-12 text-center space-y-4">
