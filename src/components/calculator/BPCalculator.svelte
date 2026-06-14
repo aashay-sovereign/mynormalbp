@@ -4,18 +4,14 @@
   import { estimatePulse, type PulseResult } from '../../utils/pulse-engine';
   import MedicalSupportSection from './MedicalSupportSection.svelte';
 
-  let ageValue = 30;
-  let ageUnit: 'days' | 'weeks' | 'months' | 'years' = 'years';
-  let sex: 'male' | 'female' = 'male';
-  let heightCm = 175;
-  let weightKg = 70;
-  let gestationalAgeWeeks = 40;
+  let ageValue = $state(30);
+  let ageUnit = $state<'days' | 'weeks' | 'months' | 'years'>('years');
+  let sex = $state<'male' | 'female'>('male');
+  let heightCm = $state(175);
+  let weightKg = $state(70);
+  let gestationalAgeWeeks = $state(40);
 
-  let result: BPResult | null = null;
-  let pulseResult: PulseResult | null = null;
-  let error: string | null = null;
-
-  $: {
+  const estimation = $derived.by(() => {
     try {
       const input: UserInput = {
         ageValue,
@@ -28,21 +24,23 @@
       
       // Basic validation
       UserInputSchema.parse(input);
-      result = estimateBP(input);
-      pulseResult = estimatePulse({
+      const result = estimateBP(input);
+      const pulseResult = estimatePulse({
         ageValue,
         ageUnit,
         sex,
         heightCm,
         weightKg
       });
-      error = null;
+      return { result, pulseResult, error: null };
     } catch (e: any) {
-      result = null;
-      pulseResult = null;
-      error = e.errors?.[0]?.message || "Invalid input";
+      return { 
+        result: null, 
+        pulseResult: null, 
+        error: e.errors?.[0]?.message || "Invalid input" 
+      };
     }
-  }
+  });
 
   const ageUnits = [
     { label: 'Years', value: 'years' },
@@ -87,13 +85,13 @@
           <div class="flex gap-2 h-10">
             <button 
               class="flex-1 rounded-sm border text-[13px] font-medium transition-all {sex === 'male' ? 'bg-primary text-white border-primary' : 'bg-white text-body border-hairline hover:border-hairline-strong'}"
-              on:click={() => sex = 'male'}
+              onclick={() => sex = 'male'}
             >
               Male
             </button>
             <button 
               class="flex-1 rounded-sm border text-[13px] font-medium transition-all {sex === 'female' ? 'bg-primary text-white border-primary' : 'bg-white text-body border-hairline hover:border-hairline-strong'}"
-              on:click={() => sex = 'female'}
+              onclick={() => sex = 'female'}
             >
               Female
             </button>
@@ -143,7 +141,7 @@
 
   <!-- Results Section -->
   <div class="bg-canvas-soft border-t border-hairline p-6 md:p-8 relative overflow-hidden">
-    {#if result && pulseResult}
+    {#if estimation.result && estimation.pulseResult}
       <div class="relative z-10 space-y-12">
         <!-- Blood Pressure Card -->
         <div class="space-y-8">
@@ -153,7 +151,7 @@
               <div class="flex flex-col gap-1">
                 <div class="flex flex-wrap items-baseline gap-2">
                   <span class="text-4xl md:text-5xl font-bold tracking-tight text-ink">
-                    {formatRange(result.systolicRange)} / {formatRange(result.diastolicRange)}
+                    {formatRange(estimation.result.systolicRange)} / {formatRange(estimation.result.diastolicRange)}
                   </span>
                   <span class="text-body text-base font-medium">mmHg</span>
                 </div>
@@ -165,13 +163,13 @@
               <div class="space-y-1">
                 <span class="text-mute text-[10px] uppercase tracking-wider font-semibold">BP Confidence</span>
                 <div class="flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full {result.confidence === 'High' ? 'bg-blue-500' : 'bg-amber-500'}"></span>
-                  <span class="text-ink font-semibold text-sm">{result.confidence}</span>
+                  <span class="w-2 h-2 rounded-full {estimation.result.confidence === 'High' ? 'bg-blue-500' : 'bg-amber-500'}"></span>
+                  <span class="text-ink font-semibold text-sm">{estimation.result.confidence}</span>
                 </div>
               </div>
               <div class="space-y-1">
                 <span class="text-mute text-[10px] uppercase tracking-wider font-semibold">BP Method</span>
-                <span class="text-ink font-semibold text-sm block">{result.method}</span>
+                <span class="text-ink font-semibold text-sm block">{estimation.result.method}</span>
               </div>
             </div>
           </div>
@@ -179,20 +177,20 @@
           <div class="pt-8 border-t border-hairline grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
             <div class="space-y-2">
               <span class="text-mute text-[10px] font-mono uppercase tracking-wider">BP Primary Source</span>
-              <p class="text-[13px] text-ink font-medium leading-relaxed">{result.source}</p>
+              <p class="text-[13px] text-ink font-medium leading-relaxed">{estimation.result.source}</p>
               <a href="/docs/sources" class="text-link hover:text-link-deep text-[13px] font-semibold inline-flex items-center gap-1 no-underline">
                 View data audit log <span class="text-mute">→</span>
               </a>
             </div>
             
-            {#if result.limitations}
+            {#if estimation.result.limitations}
               <div class="space-y-2 p-4 bg-white rounded-md border border-hairline">
                 <h5 class="text-[10px] font-bold text-ink uppercase tracking-wider flex items-center gap-2">
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-amber-500"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
                   BP Limitations
                 </h5>
                 <ul class="space-y-1">
-                  {#each result.limitations as limitation}
+                  {#each estimation.result.limitations as limitation}
                     <li class="text-[11px] text-body leading-normal flex items-start gap-2">
                       <span class="mt-1 w-1 h-1 bg-mute rounded-full shrink-0"></span>
                       {limitation}
@@ -211,7 +209,7 @@
               <span class="text-mute text-[10px] font-mono uppercase tracking-[0.2em]">Normal Pulse Range</span>
               <div class="flex flex-wrap items-baseline gap-2">
                 <span class="text-4xl md:text-5xl font-bold tracking-tight text-ink">
-                  {pulseResult.pulseRange[0]}–{pulseResult.pulseRange[1]}
+                  {estimation.pulseResult.pulseRange[0]}–{estimation.pulseResult.pulseRange[1]}
                 </span>
                 <span class="text-body text-base font-medium">bpm</span>
               </div>
@@ -220,11 +218,11 @@
             <div class="flex gap-8">
               <div class="space-y-1">
                 <span class="text-mute text-[10px] uppercase tracking-wider font-semibold">Age Group</span>
-                <span class="text-ink font-semibold text-sm block">{pulseResult.ageGroup}</span>
+                <span class="text-ink font-semibold text-sm block">{estimation.pulseResult.ageGroup}</span>
               </div>
               <div class="space-y-1">
                 <span class="text-mute text-[10px] uppercase tracking-wider font-semibold">Calculated BMI</span>
-                <span class="text-ink font-semibold text-sm block">{pulseResult.bmi}</span>
+                <span class="text-ink font-semibold text-sm block">{estimation.pulseResult.bmi}</span>
               </div>
             </div>
           </div>

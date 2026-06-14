@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Hospital } from '../../utils/hospital-schema';
 
-  export let hospital: Hospital;
+  let { hospital } = $props<{ hospital: Hospital }>();
 </script>
 
 <!-- 

@@ -1,13 +1,11 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-  import { fade, slide } from 'svelte/transition';
   import type { Hospital } from '../../utils/hospital-schema';
   import { getHospitalPartners, hospitalPartnersEnabled } from '../../utils/hospital-service';
   import HospitalCard from '../ui/HospitalCard.svelte';
 
-  let hospitals: Hospital[] = [];
-  let showSupportDetails = false;
-  let isLoading = false;
+  let hospitals = $state<Hospital[]>([]);
+  let showSupportDetails = $state(false);
+  let isLoading = $state(false);
 
   async function handleFindSupport() {
     showSupportDetails = !showSupportDetails;
@@ -47,7 +45,7 @@
       <!-- Primary Action Button -->
       <button 
         class="px-sp-xl h-11 rounded-full bg-primary text-white text-[15px] font-bold shadow-md hover:opacity-90 transition-all shrink-0 active:scale-95 flex items-center justify-center"
-        on:click={handleFindSupport}
+        onclick={handleFindSupport}
       >
         {showSupportDetails ? 'Hide Support' : 'Find Medical Support'}
       </button>
@@ -55,7 +53,7 @@
   </div>
 
   {#if showSupportDetails}
-    <div transition:slide={{ duration: 300 }} class="space-y-sp-lg pt-sp-lg">
+    <div class="space-y-sp-lg pt-sp-lg">
       {#if !hospitalPartnersEnabled}
         <div class="p-sp-xl bg-white border border-hairline rounded-xl text-center space-y-sp-sm shadow-[0px_2px_2px_#0000000a,0px_8px_8px_-8px_#0000000a]">
           <div class="inline-flex items-center gap-2 px-sp-sm py-1 bg-canvas-soft border border-hairline rounded-full mb-2">
@@ -67,7 +65,7 @@
           </p>
         </div>
       {:else}
-        <div transition:fade={{ duration: 400 }} class="space-y-sp-md">
+        <div class="space-y-sp-md">
           <div class="flex items-baseline justify-between gap-4">
             <h4 class="text-ink font-semibold tracking-tight text-[16px]">
               Partner Hospitals
