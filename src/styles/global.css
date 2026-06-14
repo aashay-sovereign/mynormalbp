@@ -60,6 +60,12 @@
   --radius-lg: 12px;
   --radius-xl: 16px;
   --radius-pill: 100px;
+
+  /* Animation */
+  --animation-duration-fast: 150ms;
+  --animation-duration-normal: 300ms;
+  --animation-duration-slow: 500ms;
+  --animation-ease-out: cubic-bezier(0, 0, 0.2, 1);
 }
 
 @layer base {
@@ -83,11 +89,40 @@
   }
 
   a {
-    @apply text-link hover:text-link-deep transition-colors;
+    @apply text-link hover:text-link-deep transition-all duration-200;
   }
 
   code {
     @apply font-mono bg-canvas-soft-2 px-1 rounded-xs text-[13px];
+  }
+
+  /* Reveal system base */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity var(--animation-duration-slow) var(--animation-ease-out),
+                transform var(--animation-duration-slow) var(--animation-ease-out);
+    pointer-events: none;
+  }
+
+  .reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
@@ -96,6 +131,17 @@
     background: radial-gradient(at top center, rgba(80, 227, 194, 0.15) 0%, transparent 70%),
                 radial-gradient(at top left, rgba(0, 124, 240, 0.1) 0%, transparent 50%),
                 radial-gradient(at top right, rgba(235, 54, 127, 0.1) 0%, transparent 50%);
+    position: relative;
+  }
+
+  .hero-gradient::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.02;
+    pointer-events: none;
+    mix-blend-mode: overlay;
   }
 
   .mesh-gradient-backdrop {
@@ -118,5 +164,42 @@
     opacity: 0.05;
     z-index: 0;
     pointer-events: none;
+    animation: mesh-rotate 60s linear infinite;
   }
+
+  @keyframes mesh-rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* Interactive Elements */
+  .hover-lift {
+    @apply transition-all duration-300 ease-out;
+  }
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0px 4px 12px -4px rgba(0, 0, 0, 0.1);
+  }
+
+  .border-glow {
+    @apply relative overflow-hidden transition-all duration-300;
+  }
+  .border-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(23, 23, 23, 0.05) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .border-glow:hover::before {
+    opacity: 1;
+  }
+
+  /* Stagger Delays */
+  .stagger-1 { transition-delay: 100ms; }
+  .stagger-2 { transition-delay: 200ms; }
+  .stagger-3 { transition-delay: 300ms; }
+  .stagger-4 { transition-delay: 400ms; }
 }

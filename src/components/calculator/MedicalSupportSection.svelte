@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fade, slide } from 'svelte/transition';
   import type { Hospital } from '../../utils/hospital-schema';
   import { getHospitalPartners, hospitalPartnersEnabled } from '../../utils/hospital-service';
   import HospitalCard from '../ui/HospitalCard.svelte';
@@ -24,7 +25,7 @@
 
 <!-- Using pt-sp-xl (32px) to provide a clear but integrated separation -->
 <div class="pt-sp-xl border-t border-hairline">
-  <div class="bg-amber-50 border border-amber-100 rounded-xl p-sp-lg shadow-sm">
+  <div class="bg-amber-50 border border-amber-100 rounded-xl p-sp-lg shadow-sm reveal-visible">
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-sp-lg">
       <div class="flex gap-sp-md items-start">
         <!-- Prominent Advisory Icon -->
@@ -44,7 +45,7 @@
       
       <!-- Primary Action Button -->
       <button 
-        class="px-sp-xl h-11 rounded-full bg-primary text-white text-[15px] font-bold shadow-md hover:opacity-90 transition-all shrink-0 active:scale-95 flex items-center justify-center"
+        class="px-sp-xl h-11 rounded-full bg-primary text-white text-[15px] font-bold shadow-md hover:opacity-90 active:scale-95 transition-all shrink-0 flex items-center justify-center stagger-1"
         onclick={handleFindSupport}
       >
         {showSupportDetails ? 'Hide Support' : 'Find Medical Support'}
@@ -53,9 +54,9 @@
   </div>
 
   {#if showSupportDetails}
-    <div class="space-y-sp-lg pt-sp-lg">
+    <div transition:slide={{ duration: 400 }} class="space-y-sp-lg pt-sp-lg">
       {#if !hospitalPartnersEnabled}
-        <div class="p-sp-xl bg-white border border-hairline rounded-xl text-center space-y-sp-sm shadow-[0px_2px_2px_#0000000a,0px_8px_8px_-8px_#0000000a]">
+        <div transition:fade={{ duration: 300 }} class="p-sp-xl bg-white border border-hairline rounded-xl text-center space-y-sp-sm shadow-[0px_2px_2px_#0000000a,0px_8px_8px_-8px_#0000000a]">
           <div class="inline-flex items-center gap-2 px-sp-sm py-1 bg-canvas-soft border border-hairline rounded-full mb-2">
             <span class="w-1.5 h-1.5 bg-mute rounded-full animate-pulse"></span>
             <span class="text-[10px] font-bold text-mute uppercase tracking-widest">Hospital Partners Coming Soon</span>
@@ -65,12 +66,12 @@
           </p>
         </div>
       {:else}
-        <div class="space-y-sp-md">
-          <div class="flex items-baseline justify-between gap-4">
-            <h4 class="text-ink font-semibold tracking-tight text-[16px]">
+        <div transition:fade={{ duration: 400 }} class="space-y-sp-md">
+          <div class="flex items-baseline justify-between gap-4 reveal-visible">
+            <h4 class="text-ink font-semibold tracking-tight text-[16px] stagger-1">
               Partner Hospitals
             </h4>
-            <span class="text-mute text-[12px] font-medium uppercase tracking-wider">Verified providers</span>
+            <span class="text-mute text-[12px] font-medium uppercase tracking-wider stagger-2">Verified providers</span>
           </div>
           
           {#if isLoading}
@@ -80,9 +81,11 @@
               {/each}
             </div>
           {:else}
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-sp-lg">
-              {#each hospitals as hospital (hospital.id)}
-                <HospitalCard {hospital} />
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-sp-lg reveal-visible">
+              {#each hospitals as hospital, i (hospital.id)}
+                <div class="stagger-{i + 1}">
+                  <HospitalCard {hospital} />
+                </div>
               {/each}
             </div>
           {/if}
@@ -90,7 +93,7 @@
       {/if}
 
       <!-- Informational Notice (card-soft style) -->
-      <div class="p-sp-md bg-white border border-hairline rounded-md shadow-sm">
+      <div class="p-sp-md bg-white border border-hairline rounded-md shadow-sm reveal-visible stagger-4">
         <div class="flex gap-sp-sm">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-mute shrink-0 mt-0.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
           <p class="text-[12px] text-mute leading-relaxed">

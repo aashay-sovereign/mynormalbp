@@ -11,7 +11,7 @@
   Shadow: Level 3 Soft Stack
   Padding: spacing.lg (24px)
 -->
-<div class="bg-white border border-hairline rounded-md p-6 shadow-[0px_2px_2px_#0000000a,0px_8px_8px_-8px_#0000000a] transition-all hover:border-hairline-strong relative flex flex-col h-full group">
+<div class="bg-white border border-hairline rounded-md p-6 shadow-[0px_2px_2px_#0000000a,0px_8px_8px_-8px_#0000000a] transition-all hover:border-hairline-strong relative flex flex-col h-full group hover-lift cursor-pointer">
   <div class="flex justify-between items-start gap-4 mb-4">
     <div class="flex items-center gap-3">
       <div class="w-10 h-10 bg-canvas-soft rounded-sm border border-hairline flex items-center justify-center overflow-hidden shrink-0">

@@ -54,45 +54,45 @@ const jsonLd = {
 		<div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
 			<div class="flex flex-col w-full max-w-4xl mx-auto gap-12">
 				<!-- Hero Content -->
-				<div class="flex flex-col items-center text-center gap-6 w-full">
+				<div class="flex flex-col items-center text-center gap-6 w-full reveal">
 					<div class="flex flex-col gap-4 w-full items-center">
-						<span class="font-mono text-[12px] uppercase tracking-widest text-primary/60">Research-Backed Estimation</span>
-						<h1 class="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-ink w-full max-w-3xl">
+						<span class="font-mono text-[12px] uppercase tracking-widest text-primary/60 stagger-1">Research-Backed Estimation</span>
+						<h1 class="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-ink w-full max-w-3xl stagger-2">
 							Normal BP: Find your healthy range.
 						</h1>
-						<p class="text-lg md:text-xl text-body max-w-2xl leading-relaxed w-full">
+						<p class="text-lg md:text-xl text-body max-w-2xl leading-relaxed w-full stagger-3">
 							A medically responsible, dataset-driven platform to see expected <strong>normal BP</strong> and <strong>normal pulse</strong> ranges from birth (age 0) through 100+ years.
 						</p>
 					</div>
 					
-					<div class="flex flex-wrap justify-center gap-3 mt-2">
-						<a href="/about" class="flex items-center gap-2 px-3 py-1 bg-white border border-hairline rounded-full shadow-sm hover:border-primary transition-colors no-underline">
-							<span class="w-2 h-2 bg-blue-500 rounded-full"></span>
+					<div class="flex flex-wrap justify-center gap-3 mt-2 stagger-4">
+						<a href="/about" class="flex items-center gap-2 px-3 py-1 bg-white border border-hairline rounded-full shadow-sm hover:border-primary transition-all no-underline group">
+							<span class="w-2 h-2 bg-blue-500 rounded-full group-hover:scale-125 transition-transform"></span>
 							<span class="text-[13px] font-medium text-body">About Us</span>
 						</a>
-						<a href="/contact" class="flex items-center gap-2 px-3 py-1 bg-white border border-hairline rounded-full shadow-sm hover:border-primary transition-colors no-underline">
-							<span class="w-2 h-2 bg-emerald-500 rounded-full"></span>
+						<a href="/contact" class="flex items-center gap-2 px-3 py-1 bg-white border border-hairline rounded-full shadow-sm hover:border-primary transition-all no-underline group">
+							<span class="w-2 h-2 bg-emerald-500 rounded-full group-hover:scale-125 transition-transform"></span>
 							<span class="text-[13px] font-medium text-body">Contact Us</span>
 						</a>
-						<a href="/privacy" class="flex items-center gap-2 px-3 py-1 bg-white border border-hairline rounded-full shadow-sm hover:border-primary transition-colors no-underline">
-							<span class="w-2 h-2 bg-amber-500 rounded-full"></span>
+						<a href="/privacy" class="flex items-center gap-2 px-3 py-1 bg-white border border-hairline rounded-full shadow-sm hover:border-primary transition-all no-underline group">
+							<span class="w-2 h-2 bg-amber-500 rounded-full group-hover:scale-125 transition-transform"></span>
 							<span class="text-[13px] font-medium text-body">Privacy Policy</span>
 						</a>
-						<a href="/terms" class="flex items-center gap-2 px-3 py-1 bg-white border border-hairline rounded-full shadow-sm hover:border-primary transition-colors no-underline">
-							<span class="w-2 h-2 bg-indigo-500 rounded-full"></span>
+						<a href="/terms" class="flex items-center gap-2 px-3 py-1 bg-white border border-hairline rounded-full shadow-sm hover:border-primary transition-all no-underline group">
+							<span class="w-2 h-2 bg-indigo-500 rounded-full group-hover:scale-125 transition-transform"></span>
 							<span class="text-[13px] font-medium text-body">Terms & Conditions</span>
 						</a>
 					</div>
 
-					<div class="flex flex-wrap justify-center gap-3 mt-1">
-						<a href="/normal-blood-pressure-by-age" class="text-[12px] font-medium text-primary hover:underline no-underline">BP by Age Charts</a>
+					<div class="flex flex-wrap justify-center gap-3 mt-1 stagger-4">
+						<a href="/normal-blood-pressure-by-age" class="text-[12px] font-medium text-primary hover:underline transition-all no-underline">BP by Age Charts</a>
 						<span class="text-hairline">•</span>
-						<a href="/blood-pressure-percentiles" class="text-[12px] font-medium text-primary hover:underline no-underline">Growth Percentiles</a>
+						<a href="/blood-pressure-percentiles" class="text-[12px] font-medium text-primary hover:underline transition-all no-underline">Growth Percentiles</a>
 					</div>
 				</div>
 
 				<!-- Calculator Container -->
-				<div class="w-full relative z-10">
+				<div class="w-full relative z-10 reveal stagger-3 border-glow rounded-lg">
 					<BPCalculator client:load />
 				</div>
 			</div>
@@ -103,10 +103,10 @@ const jsonLd = {
 	</div>
 
 	<!-- SEO Content Section -->
-	<section class="py-24 bg-white border-y border-hairline">
+	<section class="py-24 bg-white border-y border-hairline reveal">
 		<div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
 			<div class="max-w-3xl mx-auto prose prose-slate">
-				<h2 class="text-3xl font-bold tracking-tight text-ink mb-6">Normal BP: Understanding Healthy Blood Pressure from 0 to 100 Years of Age</h2>
+				<h2 class="text-3xl font-bold tracking-tight text-ink mb-6 reveal stagger-1">Normal BP: Understanding Healthy Blood Pressure from 0 to 100 Years of Age</h2>
 				
 				<p class="text-lg text-body mb-6">
 					Maintaining a healthy cardiovascular system starts with understanding your vitals at every stage of life. Our database provides a comprehensive look at what is considered a <strong>normal BP for every stage of life, from age 0 to 100</strong>. Many people ask, "<strong>what is normal BP</strong>?" or seek their specific <strong>normal BP range</strong>. Our research-backed estimator helps you find your <strong>normal BP</strong> and <strong>normal pulse</strong> using validated medical datasets.
@@ -150,11 +150,11 @@ const jsonLd = {
 	</section>
 
 	<!-- How it works Section -->
-	<section class="py-24 bg-canvas-soft border-b border-hairline">
+	<section class="py-24 bg-canvas-soft border-b border-hairline reveal">
 		<div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
 			<div class="max-w-3xl mx-auto">
-				<h2 class="text-3xl font-bold tracking-tight text-ink mb-6">How our estimates work</h2>
-				<p class="text-lg text-body mb-8">
+				<h2 class="text-3xl font-bold tracking-tight text-ink mb-6 reveal stagger-1">How our estimates work</h2>
+				<p class="text-lg text-body mb-8 reveal stagger-2">
 					Unlike generic calculators, MyNormalBP uses validated medical reference populations. We analyze your age, sex, height, and weight to find the statistical normal range based on peer-reviewed studies.
 				</p>
 			</div>
