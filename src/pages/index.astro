@@ -50,56 +50,68 @@ const jsonLd = {
 >
 	<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-	<div class="relative overflow-hidden hero-gradient py-16 md:py-24 lg:py-32">
-		<div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+	<div class="relative overflow-hidden bg-white py-16 md:py-24 lg:py-32">
+		<!-- Premium Geist Background -->
+		<div class="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:32px_32px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-[0.4] pointer-events-none"></div>
+		<div class="absolute top-0 left-0 right-0 h-[600px] bg-[radial-gradient(circle_at_50%_-20%,rgba(0,112,243,0.03)_0,transparent_50%)] pointer-events-none"></div>
+		
+		<div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 relative">
+			<!-- Flanking Wireframe Graphics (Hidden on mobile) -->
+			<div class="hidden lg:block absolute left-[-40px] top-1/2 -translate-y-1/2 opacity-[0.15] pointer-events-none">
+				<svg width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<path d="M20 180 L60 160 L100 190 L140 120 L180 150 L220 70" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+					<line x1="20" y1="210" x2="220" y2="210" stroke="black" stroke-width="1"/>
+					<line x1="20" y1="30" x2="20" y2="210" stroke="black" stroke-width="1"/>
+				</svg>
+			</div>
+			<div class="hidden lg:block absolute right-[-40px] top-1/2 -translate-y-1/2 opacity-[0.15] pointer-events-none">
+				<svg width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<circle cx="120" cy="120" r="90" stroke="black" stroke-width="1" stroke-dasharray="6 6"/>
+					<path d="M120 30 V210 M30 120 H210" stroke="black" stroke-width="0.5"/>
+					<path d="M50 120 Q120 20 190 120 Q120 220 50 120" stroke="black" stroke-width="1.5" stroke-linecap="round"/>
+				</svg>
+			</div>
+
 			<div class="flex flex-col w-full max-w-4xl mx-auto gap-12">
 				<!-- Hero Content -->
-				<div class="flex flex-col items-center text-center gap-6 w-full reveal">
-					<div class="flex flex-col gap-4 w-full items-center">
-						<span class="font-mono text-[12px] uppercase tracking-widest text-primary/60 stagger-1">Research-Backed Estimation</span>
-						<h1 class="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-ink w-full max-w-3xl stagger-2">
-							Normal BP: Find your healthy range.
+				<div class="flex flex-col items-center text-center gap-8 w-full reveal">
+					<div class="flex flex-col gap-6 w-full items-center">
+						<span class="inline-flex items-center px-3 py-1 rounded-full bg-gray-50 border border-gray-100 text-[10px] font-bold text-gray-500 tracking-[0.2em] uppercase stagger-1">
+							Evidence-Based Protocol
+						</span>
+						<h1 class="text-5xl md:text-8xl font-extrabold tracking-tighter text-black leading-[0.95] w-full max-w-3xl stagger-2">
+							Your health,<br class="hidden sm:block" /> contextualized.
 						</h1>
-						<p class="text-lg md:text-xl text-body max-w-2xl leading-relaxed w-full stagger-3">
-							A medically responsible, dataset-driven platform to see expected <strong>normal BP</strong> and <strong>normal pulse</strong> ranges from birth (age 0) through 100+ years.
+						<p class="text-lg md:text-xl text-gray-500 max-w-2xl leading-relaxed w-full stagger-3 font-medium">
+							Precision benchmarks for <strong>normal BP</strong> and <strong>normal pulse</strong> ranges across the human lifespan. Research-backed data for clinical clarity.
 						</p>
 					</div>
 					
-					<div class="flex flex-wrap justify-center gap-3 mt-2 stagger-4">
-						<a href="/about" class="flex items-center gap-2 px-3 py-1 bg-white border border-hairline rounded-full shadow-sm hover:border-primary transition-all no-underline group">
-							<span class="w-2 h-2 bg-blue-500 rounded-full group-hover:scale-125 transition-transform"></span>
-							<span class="text-[13px] font-medium text-body">About Us</span>
+					<!-- Primary Vercel-style CTA -->
+					<div class="flex flex-col items-center gap-6 stagger-4">
+						<a href="/normal-blood-pressure-by-age" class="bg-black text-white px-8 h-12 flex items-center rounded-md font-semibold text-[14px] transition-all hover:bg-black/90 active:scale-[0.98] no-underline shadow-[0_4px_14px_0_rgba(0,0,0,0.1)]">
+							View Normal BP Charts
 						</a>
-						<a href="/contact" class="flex items-center gap-2 px-3 py-1 bg-white border border-hairline rounded-full shadow-sm hover:border-primary transition-all no-underline group">
-							<span class="w-2 h-2 bg-emerald-500 rounded-full group-hover:scale-125 transition-transform"></span>
-							<span class="text-[13px] font-medium text-body">Contact Us</span>
-						</a>
-						<a href="/privacy" class="flex items-center gap-2 px-3 py-1 bg-white border border-hairline rounded-full shadow-sm hover:border-primary transition-all no-underline group">
-							<span class="w-2 h-2 bg-amber-500 rounded-full group-hover:scale-125 transition-transform"></span>
-							<span class="text-[13px] font-medium text-body">Privacy Policy</span>
-						</a>
-						<a href="/terms" class="flex items-center gap-2 px-3 py-1 bg-white border border-hairline rounded-full shadow-sm hover:border-primary transition-all no-underline group">
-							<span class="w-2 h-2 bg-indigo-500 rounded-full group-hover:scale-125 transition-transform"></span>
-							<span class="text-[13px] font-medium text-body">Terms & Conditions</span>
-						</a>
-					</div>
-
-					<div class="flex flex-wrap justify-center gap-3 mt-1 stagger-4">
-						<a href="/normal-blood-pressure-by-age" class="text-[12px] font-medium text-primary hover:underline transition-all no-underline">BP by Age Charts</a>
-						<span class="text-hairline">•</span>
-						<a href="/blood-pressure-percentiles" class="text-[12px] font-medium text-primary hover:underline transition-all no-underline">Growth Percentiles</a>
+						
+						<!-- Subtle SEO Links -->
+						<div class="flex flex-wrap justify-center items-center gap-x-6 gap-y-2">
+							<a href="/about" class="text-[12px] font-medium text-gray-400 hover:text-black transition-colors no-underline">About</a>
+							<a href="/contact" class="text-[12px] font-medium text-gray-400 hover:text-black transition-colors no-underline">Contact Us</a>
+							<a href="/privacy" class="text-[12px] font-medium text-gray-400 hover:text-black transition-colors no-underline">Privacy Policy</a>
+							<a href="/terms" class="text-[12px] font-medium text-gray-400 hover:text-black transition-colors no-underline">Terms & Conditions</a>
+						</div>
 					</div>
 				</div>
 
 				<!-- Calculator Container -->
-				<div class="w-full relative z-10 reveal stagger-3 border-glow rounded-lg">
+				<div class="w-full relative z-10 reveal stagger-3 rounded-lg overflow-visible">
 					<BPCalculator client:load />
 				</div>
 			</div>
 		</div>
 
 		<!-- Decorative bottom fade -->
-		<div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-canvas-soft to-transparent"></div>
+		<div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-white to-transparent"></div>
 	</div>
 
 	<!-- SEO Content Section -->
