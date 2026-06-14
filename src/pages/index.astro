@@ -74,7 +74,7 @@ const jsonLd = {
 
 			<div class="flex flex-col w-full max-w-4xl mx-auto gap-12">
 				<!-- Hero Content -->
-				<div class="flex flex-col items-center text-center gap-8 w-full reveal">
+				<div class="flex flex-col items-center text-center gap-6 w-full reveal">
 					<div class="flex flex-col gap-6 w-full items-center">
 						<span class="inline-flex items-center px-3 py-1 rounded-full bg-gray-50 border border-gray-100 text-[10px] font-bold text-gray-500 tracking-[0.2em] uppercase stagger-1">
 							Evidence-Based Protocol
@@ -87,24 +87,17 @@ const jsonLd = {
 						</p>
 					</div>
 					
-					<!-- Primary Vercel-style CTA -->
-					<div class="flex flex-col items-center gap-6 stagger-4">
-						<a href="/normal-blood-pressure-by-age" class="bg-black text-white px-8 h-12 flex items-center rounded-md font-semibold text-[14px] transition-all hover:bg-black/90 active:scale-[0.98] no-underline shadow-[0_4px_14px_0_rgba(0,0,0,0.1)]">
-							View Normal BP Charts
-						</a>
-						
-						<!-- Subtle SEO Links -->
-						<div class="flex flex-wrap justify-center items-center gap-x-6 gap-y-2">
-							<a href="/about" class="text-[12px] font-medium text-gray-400 hover:text-black transition-colors no-underline">About</a>
-							<a href="/contact" class="text-[12px] font-medium text-gray-400 hover:text-black transition-colors no-underline">Contact Us</a>
-							<a href="/privacy" class="text-[12px] font-medium text-gray-400 hover:text-black transition-colors no-underline">Privacy Policy</a>
-							<a href="/terms" class="text-[12px] font-medium text-gray-400 hover:text-black transition-colors no-underline">Terms & Conditions</a>
-						</div>
+					<!-- Subtle SEO Links (Repositioned & Muted) -->
+					<div class="flex flex-wrap justify-center items-center gap-x-6 gap-y-2 stagger-4">
+						<a href="/about" class="text-[11px] font-medium text-gray-300 hover:text-black transition-colors no-underline">About</a>
+						<a href="/contact" class="text-[11px] font-medium text-gray-300 hover:text-black transition-colors no-underline">Contact Us</a>
+						<a href="/privacy" class="text-[11px] font-medium text-gray-300 hover:text-black transition-colors no-underline">Privacy Policy</a>
+						<a href="/terms" class="text-[11px] font-medium text-gray-300 hover:text-black transition-colors no-underline">Terms & Conditions</a>
 					</div>
 				</div>
 
-				<!-- Calculator Container -->
-				<div class="w-full relative z-10 reveal stagger-3 rounded-lg overflow-visible">
+				<!-- Calculator Container (Reduced gap for more focus) -->
+				<div class="w-full relative z-10 reveal stagger-3 rounded-lg overflow-visible -mt-4">
 					<BPCalculator client:load />
 				</div>
 			</div>
