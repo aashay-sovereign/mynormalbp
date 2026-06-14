@@ -146,21 +146,21 @@
       <div transition:fade={{ duration: 400 }} class="relative z-10 space-y-12">
         <!-- Blood Pressure Card -->
         <div class="space-y-8 reveal-visible">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div class="space-y-2">
-              <span class="text-mute text-[10px] font-mono uppercase tracking-[0.2em] block">Estimated Healthy BP Range</span>
+          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-8">
+            <div class="space-y-2 min-w-0 flex-1">
+              <span class="text-mute text-[10px] font-mono uppercase tracking-[0.2em] block stagger-1">Estimated Healthy BP Range</span>
               <div class="flex flex-col gap-1">
-                <div class="flex flex-wrap items-baseline gap-2">
-                  <span class="text-4xl md:text-5xl font-bold tracking-tight text-ink tabular-nums">
+                <div class="flex items-baseline gap-2 flex-nowrap overflow-hidden stagger-2">
+                  <span class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-ink tabular-nums whitespace-nowrap">
                     {formatRange(estimation.result.systolicRange)} / {formatRange(estimation.result.diastolicRange)}
                   </span>
-                  <span class="text-body text-base font-medium">mmHg</span>
+                  <span class="text-body text-sm md:text-base font-medium whitespace-nowrap">mmHg</span>
                 </div>
-                <span class="text-mute text-[11px] font-medium tracking-wide block">Systolic / Diastolic</span>
+                <span class="text-mute text-[11px] font-medium tracking-wide block stagger-3">Systolic / Diastolic</span>
               </div>
             </div>
             
-            <div class="flex gap-8">
+            <div class="flex flex-col sm:flex-row lg:flex-col gap-6 sm:gap-12 lg:gap-4 shrink-0 stagger-3">
               <div class="space-y-1">
                 <span class="text-mute text-[10px] uppercase tracking-wider font-semibold">BP Confidence</span>
                 <div class="flex items-center gap-2">
@@ -206,13 +206,13 @@
         <!-- Pulse Card -->
         <div class="pt-12 border-t border-hairline space-y-8 reveal-visible">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div class="space-y-2">
+            <div class="space-y-2 min-w-0">
               <span class="text-mute text-[10px] font-mono uppercase tracking-[0.2em] block">Normal Pulse Range</span>
-              <div class="flex flex-wrap items-baseline gap-2">
-                <span class="text-4xl md:text-5xl font-bold tracking-tight text-ink tabular-nums">
+              <div class="flex items-baseline gap-2 flex-nowrap overflow-hidden">
+                <span class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-ink tabular-nums whitespace-nowrap">
                   {estimation.pulseResult.pulseRange[0]}–{estimation.pulseResult.pulseRange[1]}
                 </span>
-                <span class="text-body text-base font-medium">bpm</span>
+                <span class="text-body text-sm sm:text-base font-medium whitespace-nowrap">bpm</span>
               </div>
             </div>
             

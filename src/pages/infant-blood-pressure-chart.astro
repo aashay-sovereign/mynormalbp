@@ -1,17 +1,32 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import DataTable from '../components/ui/DataTable.svelte';
+
+const tableColumns = [
+  { key: 'age', label: 'Age' },
+  { key: 'sbp50', label: 'SBP (50th)', tooltip: 'Systolic Blood Pressure (50th percentile)' },
+  { key: 'dbp50', label: 'DBP (50th)', tooltip: 'Diastolic Blood Pressure (50th percentile)' },
+  { key: 'sbp95', label: 'SBP (95th)', tooltip: '90th percentile threshold for systolic' }
+];
+
+const tableData = [
+  { age: '1 Month', sbp50: 84, dbp50: 47, sbp95: 102 },
+  { age: '3 Months', sbp50: 88, dbp50: 50, sbp95: 106 },
+  { age: '6 Months', sbp50: 91, dbp50: 52, sbp95: 109 },
+  { age: '12 Months', sbp50: 95, dbp50: 54, sbp95: 113 }
+];
 ---
 
 <Layout title="Normal BP for Infants: Reference Chart & Pulse | MyNormalBP" description="What is normal BP for an infant? View detailed charts for newborns and infants up to 12 months. Research-backed pediatric normal pulse and BP reference.">
 	<div class="max-w-7xl mx-auto px-sp-lg py-16 md:py-24 lg:py-32">
-		<h1 class="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-ink mb-sp-md">Infant Blood Pressure Chart</h1>
-		<p class="text-lg md:text-xl text-body max-w-3xl leading-relaxed mb-sp-2xl">
+		<h1 class="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-ink mb-sp-md reveal stagger-1">Infant Blood Pressure Chart</h1>
+		<p class="text-lg md:text-xl text-body max-w-3xl leading-relaxed mb-sp-2xl reveal stagger-2">
 			Blood pressure in infants (0-12 months) is highly dynamic and increases rapidly during the first few weeks of life.
 		</p>
 
 		<div class="space-y-sp-3xl">
-			<section class="grid grid-cols-1 md:grid-cols-2 gap-sp-xl">
-				<div class="p-sp-xl bg-white border border-hairline rounded-lg">
+			<section class="grid grid-cols-1 md:grid-cols-2 gap-sp-xl reveal stagger-3">
+				<div class="p-sp-xl bg-white border border-hairline rounded-lg hover-lift border-glow cursor-default">
 					<h2 class="text-xl font-bold mb-sp-md">Neonatal Phase (0-28 Days)</h2>
 					<p class="text-sm text-body leading-relaxed mb-sp-md">
 						During the first month, blood pressure is primarily determined by gestational age and birth weight. A healthy term neonate starts around <strong class="text-ink">65/45 mmHg</strong> on Day 1.
@@ -21,7 +36,7 @@ import Layout from '../layouts/Layout.astro';
 						<p class="text-lg font-bold text-ink">70/46 mmHg</p>
 					</div>
 				</div>
-				<div class="p-sp-xl bg-white border border-hairline rounded-lg">
+				<div class="p-sp-xl bg-white border border-hairline rounded-lg hover-lift border-glow cursor-default">
 					<h2 class="text-xl font-bold mb-sp-md">Infancy Phase (1-12 Months)</h2>
 					<p class="text-sm text-body leading-relaxed mb-sp-md">
 						As the infant grows, blood pressure stabilizes but continues to rise. Clinical standards are often based on the Dionne et al. (2012) reference percentiles.
@@ -33,47 +48,10 @@ import Layout from '../layouts/Layout.astro';
 				</div>
 			</section>
 
-			<div class="space-y-sp-md">
+			<div class="space-y-sp-md reveal stagger-1">
 				<h2 class="text-2xl font-bold">Consolidated Infant Reference Table</h2>
-				<div class="overflow-x-auto border border-hairline rounded-md">
-					<table class="w-full text-left text-sm">
-						<thead class="bg-canvas-soft border-b border-hairline">
-							<tr>
-								<th class="p-sp-md font-semibold text-ink">Age</th>
-								<th class="p-sp-md font-semibold text-ink">SBP (50th)</th>
-								<th class="p-sp-md font-semibold text-ink">DBP (50th)</th>
-								<th class="p-sp-md font-semibold text-ink">SBP (95th)</th>
-							</tr>
-						</thead>
-						<tbody class="divide-y divide-hairline">
-							<tr>
-								<td class="p-sp-md font-medium text-ink">1 Month</td>
-								<td class="p-sp-md">84</td>
-								<td class="p-sp-md">47</td>
-								<td class="p-sp-md">102</td>
-							</tr>
-							<tr>
-								<td class="p-sp-md font-medium text-ink">3 Months</td>
-								<td class="p-sp-md">88</td>
-								<td class="p-sp-md">50</td>
-								<td class="p-sp-md">106</td>
-							</tr>
-							<tr>
-								<td class="p-sp-md font-medium text-ink">6 Months</td>
-								<td class="p-sp-md">91</td>
-								<td class="p-sp-md">52</td>
-								<td class="p-sp-md">109</td>
-							</tr>
-							<tr>
-								<td class="p-sp-md font-medium text-ink">12 Months</td>
-								<td class="p-sp-md">95</td>
-								<td class="p-sp-md">54</td>
-								<td class="p-sp-md">113</td>
-							</tr>
-						</tbody>
-					</table>
-				</div>
-				<p class="text-xs text-mute italic">*Source: Dionne et al. (2012). Values represent the 50th and 95th percentiles.*</p>
+				<DataTable client:load columns={tableColumns} data={tableData} />
+				<p class="text-xs text-mute italic stagger-2">*Source: Dionne et al. (2012). Values represent the 50th and 95th percentiles.*</p>
 			</div>
 		</div>
 	</div>

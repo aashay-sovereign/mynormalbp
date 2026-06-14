@@ -60,7 +60,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://mynormal
 		<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
 	</head>
 	<body class="min-h-screen flex flex-col bg-canvas-soft text-ink">
-		<header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-hairline h-16">
+		<header id="main-header" class="sticky top-0 z-50 bg-white/0 border-b border-transparent h-16 transition-all duration-300">
 			<nav class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 flex items-center justify-between h-full">
 				<div class="flex items-center gap-8">
 					<a href="/" class="flex items-center gap-2 no-underline group">
@@ -166,6 +166,17 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://mynormal
 			const init = () => {
 				document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 				window.addEventListener('mousemove', updateGlow);
+				
+				const header = document.getElementById('main-header');
+				window.addEventListener('scroll', () => {
+					if (window.scrollY > 20) {
+						header?.classList.add('bg-white/80', 'backdrop-blur-md', 'border-hairline');
+						header?.classList.remove('bg-white/0', 'border-transparent');
+					} else {
+						header?.classList.remove('bg-white/80', 'backdrop-blur-md', 'border-hairline');
+						header?.classList.add('bg-white/0', 'border-transparent');
+					}
+				});
 			};
 
 			// Run on load and after swaps (for View Transitions)

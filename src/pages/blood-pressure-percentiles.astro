@@ -1,22 +1,25 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import CodeBlock from '../components/ui/CodeBlock.svelte';
+
+const lmsFormula = "Z = ((X/M)^L - 1) / (L * S)";
 ---
 
 <Layout title="What is Normal BP? Percentiles & Pulse Explained | MyNormalBP" description="Understand what is normal bp for your age group using percentiles. Learn how to interpret blood pressure and pulse range rankings using the LMS method.">
 	<div class="max-w-7xl mx-auto px-sp-lg py-16 md:py-24 lg:py-32">
-		<h1 class="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-ink mb-sp-md">Understanding Blood Pressure Percentiles</h1>
-		<p class="text-lg md:text-xl text-body max-w-3xl leading-relaxed mb-sp-2xl">
+		<h1 class="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-ink mb-sp-md reveal stagger-1">Understanding Blood Pressure Percentiles</h1>
+		<p class="text-lg md:text-xl text-body max-w-3xl leading-relaxed mb-sp-2xl reveal stagger-2">
 			A blood pressure percentile tells you how a reading compares to the rest of a specific population. It is the primary method for diagnosing hypertension in children and a powerful tool for understanding adult health trajectories.
 		</p>
 
 		<div class="space-y-sp-3xl">
-			<section class="grid grid-cols-1 md:grid-cols-2 gap-sp-xl">
-				<div class="space-y-sp-md">
+			<section class="grid grid-cols-1 md:grid-cols-2 gap-sp-xl reveal stagger-3">
+				<div class="space-y-sp-md reveal-visible stagger-1">
 					<h2 class="text-2xl font-bold">What a percentile means</h2>
 					<p class="text-sm text-body leading-relaxed">
 						If a child is in the 50th percentile for blood pressure, it means their reading is the exact median—50% of children their age, sex, and height have a lower reading, and 50% have a higher one.
 					</p>
-					<div class="p-sp-lg bg-canvas-soft border border-hairline rounded-md">
+					<div class="p-sp-lg bg-canvas-soft border border-hairline rounded-md border-glow">
 						<h3 class="text-sm font-bold mb-sp-xs">Common Benchmarks:</h3>
 						<ul class="list-none p-0 flex flex-col gap-sp-xs text-xs text-mute">
 							<li><span class="text-ink font-semibold">50th:</span> The population median (Expected).</li>
@@ -25,26 +28,26 @@ import Layout from '../layouts/Layout.astro';
 						</ul>
 					</div>
 				</div>
-				<div class="space-y-sp-md">
+				<div class="space-y-sp-md reveal-visible stagger-2">
 					<h2 class="text-2xl font-bold">The LMS Calculation Method</h2>
 					<p class="text-sm text-body leading-relaxed">
 						Medical researchers use the LMS method (Lambda-Mu-Sigma) to account for the natural skewness in human biological data. This ensures that the calculated percentiles accurately reflect the population's distribution.
 					</p>
-					<div class="p-sp-lg bg-primary text-white rounded-md">
-						<code class="text-white bg-transparent p-0 block mb-sp-sm">Z = ((X/M)^L - 1) / (L * S)</code>
-						<p class="text-[11px] opacity-80">
-							This formula converts a raw reading (X) into a Z-score (standard deviation from the mean), which is then mapped to a percentile.
-						</p>
-					</div>
+					<CodeBlock client:load code={lmsFormula} label="LMS Z-Score Formula" />
+					<p class="text-[11px] text-mute stagger-2">
+						This formula converts a raw reading (X) into a Z-score (standard deviation from the mean), which is then mapped to a percentile.
+					</p>
 				</div>
 			</section>
 
-			<section class="p-sp-xl bg-canvas-soft-2 border border-hairline rounded-lg">
-				<h2 class="text-xl font-bold mb-sp-md">Why Adults Should Care About Percentiles</h2>
-				<p class="text-sm text-body leading-relaxed mb-sp-md">
+			<section class="p-sp-xl bg-canvas-soft-2 border border-hairline rounded-lg reveal stagger-1 border-glow">
+				<h2 class="text-xl font-bold mb-sp-md stagger-1">Why Adults Should Care About Percentiles</h2>
+				<p class="text-sm text-body leading-relaxed mb-sp-md stagger-2">
 					While adults are typically diagnosed using absolute cutoffs (like 130/80), percentiles help identify "early aging" or rapid BP progression. Being in the 90th percentile at age 30 is a significant risk factor for developing clinical hypertension by age 40, even if the reading is currently below 130/80.
 				</p>
-				<a href="/#calculator" class="text-link text-sm font-bold no-underline">Calculate your percentile rank →</a>
+				<a href="/#calculator" class="text-link text-sm font-bold no-underline group flex items-center gap-1 stagger-3">
+					Calculate your percentile rank <span class="group-hover:translate-x-1 transition-transform">→</span>
+				</a>
 			</section>
 		</div>
 	</div>
