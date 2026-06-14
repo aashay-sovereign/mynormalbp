@@ -6,35 +6,39 @@ import Layout from '../layouts/Layout.astro';
 	title="Contact Us | MyNormalBP" 
 	description="Get in touch with the MyNormalBP team for inquiries, feedback, or data-related questions."
 >
-	<div class="max-w-3xl mx-auto px-4 md:px-6 lg:px-8 py-16 md:py-24">
-		<h1 class="text-4xl md:text-5xl font-bold tracking-tight text-ink mb-8 reveal stagger-1">Contact Us</h1>
+	<div class="relative overflow-hidden">
+		<div class="absolute inset-0 pattern-grid opacity-[0.25] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none"></div>
 		
-		<div class="prose prose-slate max-w-none">
-			<p class="text-lg text-body mb-6 reveal stagger-2">
-				Have questions about our data, feedback on our tools, or a research inquiry? We'd love to hear from you.
-			</p>
+		<div class="max-w-3xl mx-auto px-4 md:px-6 lg:px-8 py-16 md:py-24 relative z-10">
+			<h1 class="text-4xl md:text-5xl font-bold tracking-tight text-black mb-8 reveal stagger-1">Connect with our team</h1>
+			
+			<div class="prose prose-slate max-w-none">
+				<p class="text-lg text-gray-600 mb-6 font-medium reveal stagger-2">
+					We are dedicated to improving the transparency of clinical data. If you have questions about our sources, feedback on our tools, or interest in research collaboration, we'd love to hear from you.
+				</p>
 
-			<div class="mt-12 space-y-8 reveal stagger-3">
-				<div class="reveal-visible stagger-1">
-					<h2 class="text-xl font-semibold text-ink mb-2">Email</h2>
-					<p class="text-body">
-						General Inquiries: <a href="mailto:techwithaashay@gmail.com" class="text-primary hover:underline transition-all">techwithaashay@gmail.com</a><br/>
-						Data & Research: <a href="mailto:techwithaashay@gmail.com" class="text-primary hover:underline transition-all">techwithaashay@gmail.com</a>
-					</p>
-				</div>
+				<div class="mt-12 space-y-12 reveal stagger-3">
+					<div class="p-8 bg-white border border-[#eaeaea] rounded-xl shadow-sm hover-lift">
+						<h2 class="text-xl font-bold text-black mb-4">Direct Outreach</h2>
+						<p class="text-gray-600">
+							General & Research Inquiries:<br/>
+							<a href="mailto:techwithaashay@gmail.com" class="text-black font-semibold hover:text-gray-600 transition-colors">techwithaashay@gmail.com</a>
+						</p>
+					</div>
 
-				<div class="reveal-visible stagger-2">
-					<h2 class="text-xl font-semibold text-ink mb-2">Feedback</h2>
-					<p class="text-body mb-4">
-						We are constantly working to improve our estimations. If you've found a discrepancy or have a suggestion for a new dataset, please reach out.
-					</p>
-				</div>
+					<div class="p-8 bg-white border border-[#eaeaea] rounded-xl shadow-sm hover-lift">
+						<h2 class="text-xl font-bold text-black mb-4">Submit Feedback</h2>
+						<p class="text-gray-600 mb-4">
+							Our platform is built on continuous improvement. If you have discovered a data discrepancy or would like to suggest a new clinical dataset, please reach out to our research team.
+						</p>
+					</div>
 
-				<div class="p-6 bg-canvas-soft rounded-lg border border-hairline reveal-visible stagger-3 border-glow">
-					<h2 class="text-lg font-semibold text-ink mb-2">Important Note</h2>
-					<p class="text-sm text-body leading-relaxed italic">
-						Please do not send us your personal medical records or health history. We cannot provide medical advice or individualized diagnosis via email. For medical concerns, please consult a healthcare professional.
-					</p>
+					<div class="p-8 bg-gray-50 border border-[#eaeaea] border-dashed rounded-xl reveal-visible stagger-3">
+						<h2 class="text-lg font-bold text-black mb-4">Clinical Boundary Notice</h2>
+						<p class="text-sm text-gray-500 leading-relaxed italic">
+							To protect your privacy and adhere to clinical standards, **please do not send personal medical records or health history**. We provide population-level context and cannot provide individualized diagnosis or medical advice via email.
+						</p>
+					</div>
 				</div>
 			</div>
 		</div>

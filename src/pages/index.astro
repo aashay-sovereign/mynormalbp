@@ -50,21 +50,20 @@ const jsonLd = {
 >
 	<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-	<div class="relative overflow-hidden bg-white py-16 md:py-24 lg:py-32">
+	<div class="relative overflow-hidden bg-white py-16 md:py-24 lg:py-32 mesh-aura">
 		<!-- Premium Geist Background -->
-		<div class="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:32px_32px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-[0.4] pointer-events-none"></div>
-		<div class="absolute top-0 left-0 right-0 h-[600px] bg-[radial-gradient(circle_at_50%_-20%,rgba(0,112,243,0.03)_0,transparent_50%)] pointer-events-none"></div>
+		<div class="absolute inset-0 pattern-grid opacity-[0.4] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none"></div>
 		
-		<div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 relative">
+		<div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 relative z-10">
 			<!-- Flanking Wireframe Graphics (Hidden on mobile) -->
-			<div class="hidden lg:block absolute left-[-40px] top-1/2 -translate-y-1/2 opacity-[0.15] pointer-events-none">
+			<div class="hidden lg:block absolute left-[-40px] top-1/2 -translate-y-1/2 opacity-[0.12] pointer-events-none">
 				<svg width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
 					<path d="M20 180 L60 160 L100 190 L140 120 L180 150 L220 70" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 					<line x1="20" y1="210" x2="220" y2="210" stroke="black" stroke-width="1"/>
 					<line x1="20" y1="30" x2="20" y2="210" stroke="black" stroke-width="1"/>
 				</svg>
 			</div>
-			<div class="hidden lg:block absolute right-[-40px] top-1/2 -translate-y-1/2 opacity-[0.15] pointer-events-none">
+			<div class="hidden lg:block absolute right-[-40px] top-1/2 -translate-y-1/2 opacity-[0.12] pointer-events-none">
 				<svg width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
 					<circle cx="120" cy="120" r="90" stroke="black" stroke-width="1" stroke-dasharray="6 6"/>
 					<path d="M120 30 V210 M30 120 H210" stroke="black" stroke-width="0.5"/>
@@ -79,15 +78,15 @@ const jsonLd = {
 						<span class="inline-flex items-center px-3 py-1 rounded-full bg-gray-50 border border-gray-100 text-[10px] font-bold text-gray-500 tracking-[0.2em] uppercase stagger-1">
 							Evidence-Based Protocol
 						</span>
-						<h1 class="text-5xl md:text-8xl font-extrabold tracking-tighter text-black leading-[0.95] w-full max-w-3xl stagger-2">
-							Your health,<br class="hidden sm:block" /> contextualized.
+						<h1 class="text-4xl md:text-6xl font-extrabold tracking-tighter text-black leading-[1.1] w-full max-w-3xl stagger-2">
+							Blood Pressure & Pulse Calculator by Age
 						</h1>
-						<p class="text-lg md:text-xl text-gray-500 max-w-2xl leading-relaxed w-full stagger-3 font-medium">
-							Precision benchmarks for <strong>normal BP</strong> and <strong>normal pulse</strong> ranges across the human lifespan. Research-backed data for clinical clarity.
+						<p class="text-base md:text-lg text-gray-500 max-w-2xl leading-relaxed w-full stagger-3 font-medium">
+							Get precision benchmarks for normal BP and heart rate ranges across the human lifespan. Backed by clinical research for personalized health clarity.
 						</p>
 					</div>
 					
-					<!-- Subtle SEO Links (Repositioned & Muted) -->
+					<!-- Subtle SEO Links -->
 					<div class="flex flex-wrap justify-center items-center gap-x-6 gap-y-2 stagger-4">
 						<a href="/about" class="text-[11px] font-medium text-gray-300 hover:text-black transition-colors no-underline">About</a>
 						<a href="/contact" class="text-[11px] font-medium text-gray-300 hover:text-black transition-colors no-underline">Contact Us</a>
@@ -96,7 +95,7 @@ const jsonLd = {
 					</div>
 				</div>
 
-				<!-- Calculator Container (Reduced gap for more focus) -->
+				<!-- Calculator Container -->
 				<div class="w-full relative z-10 reveal stagger-3 rounded-lg overflow-visible -mt-4">
 					<BPCalculator client:load />
 				</div>
@@ -108,46 +107,39 @@ const jsonLd = {
 	</div>
 
 	<!-- SEO Content Section -->
-	<section class="py-24 bg-white border-y border-hairline reveal">
-		<div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+	<section class="py-24 bg-white border-y border-hairline reveal relative overflow-hidden">
+		<div class="absolute inset-0 pattern-dots opacity-[0.4] [mask-image:linear-gradient(to_bottom,transparent,black,transparent)] pointer-events-none"></div>
+		<div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 relative z-10">
 			<div class="max-w-3xl mx-auto prose prose-slate">
-				<h2 class="text-3xl font-bold tracking-tight text-ink mb-6 reveal stagger-1">Normal BP: Understanding Healthy Blood Pressure from 0 to 100 Years of Age</h2>
+				<h2 class="text-3xl font-bold tracking-tight text-ink mb-6 reveal stagger-1">Understanding healthy blood pressure at every age</h2>
 				
 				<p class="text-lg text-body mb-6">
-					Maintaining a healthy cardiovascular system starts with understanding your vitals at every stage of life. Our database provides a comprehensive look at what is considered a <strong>normal BP for every stage of life, from age 0 to 100</strong>. Many people ask, "<strong>what is normal BP</strong>?" or seek their specific <strong>normal BP range</strong>. Our research-backed estimator helps you find your <strong>normal BP</strong> and <strong>normal pulse</strong> using validated medical datasets.
+					Cardiovascular health is not static. Your vitals evolve as you age, from the rapid growth of infancy to the natural physiological changes of adulthood. Our platform provides a <strong>context-aware baseline</strong> for every stage of life.
 				</p>
 
-				<h3 class="text-2xl font-semibold text-ink mt-12 mb-4">What is Normal BP?</h3>
+				<h3 class="text-2xl font-semibold text-ink mt-12 mb-4">What defines a "Normal" reading?</h3>
 				<p class="text-body mb-6">
-					Blood pressure measures the force of your blood against the walls of your arteries. It is recorded with two numbers: systolic (during a heartbeat) and diastolic (between heartbeats). A <strong>normal bp range</strong> is typically considered around 120/80 mmHg for adults, but this can fluctuate based on lifestyle and physiology. Using our tool, you can see how your <strong>normal bp</strong> might differ from others based on population data.
+					While 120/80 mmHg is the common standard for adults, a <strong>normal BP range</strong> is actually a spectrum influenced by height, sex, and clinical history. We help you move beyond generic advice by providing data-driven ranges for <strong>ages 0 to 100</strong>.
 				</p>
 
-				<h3 class="text-2xl font-semibold text-ink mt-12 mb-4">Normal BP for Women vs. Men</h3>
+				<h3 class="text-2xl font-semibold text-ink mt-12 mb-4">Biological sex and cardiovascular health</h3>
 				<p class="text-body mb-6">
-					Sex at birth plays a significant role in cardiovascular health. The <strong>normal BP for women</strong> may differ slightly from men due to hormonal factors and average body size. It is essential to monitor the <strong>normal BP range for women</strong> throughout different stages of life, including pregnancy and menopause. Similarly, the <strong>normal BP for men</strong> provides a benchmark for cardiovascular fitness and potential risks like hypertension.
+					Physiology matters. <strong>Normal BP for women</strong> can fluctuate due to hormonal cycles, pregnancy, and menopause. Similarly, <strong>normal BP for men</strong> provides a vital benchmark for identifying early hypertension risks. Monitoring these sex-specific trends is essential for proactive health management.
 				</p>
 
-				<h3 class="text-2xl font-semibold text-ink mt-12 mb-4">Normal BP for Children and Infants</h3>
+				<h3 class="text-2xl font-semibold text-ink mt-12 mb-4">Precision data for pediatric care</h3>
 				<p class="text-body mb-6">
-					Pediatric health requires specialized ranges. For example, a <strong>normal BP for 3 year old</strong> children is significantly lower than that of an adult. As children grow, their cardiovascular systems develop rapidly. By the time they reach school age, the <strong>normal BP for 5 year old</strong> children shifts again. Our calculator utilizes peer-reviewed pediatric data to ensure parents and caregivers can see the expected statistical <strong>normal bp range</strong> for their little ones.
+					Children's blood pressure is measured against population percentiles rather than absolute cutoffs. A <strong>normal BP for a 3-year-old</strong> is dramatically different from a <strong>5-year-old</strong>. Our tools utilize peer-reviewed pediatric datasets to give parents and clinicians an accurate clinical reference.
 				</p>
 
-				<h3 class="text-2xl font-semibold text-ink mt-12 mb-4">Normal Pulse: Tracking Your Heart Rate</h3>
+				<h3 class="text-2xl font-semibold text-ink mt-12 mb-4">Tracking your resting pulse</h3>
 				<p class="text-body mb-6">
-					Your pulse, or heart rate, is the number of times your heart beats per minute (bpm). A <strong>normal pulse</strong> for a resting adult typically falls between 60 and 100 bpm. However, a <strong>normal pulse rate</strong> can be lower for athletes or higher during stress. 
-				</p>
-				<p class="text-body mb-6">
-					When people ask, "<strong>What is normal pulse rate for a women</strong>?" they often find that women tend to have a slightly higher resting heart rate than men. A <strong>normal pulse range</strong> is a vital indicator of how efficiently your heart is working. Whether you are checking your <strong>normal pulse rate</strong> after a workout or at rest, understanding these benchmarks is key to long-term health.
+					Your heart rate is a real-time indicator of cardiac efficiency. While 60–100 bpm is the typical <strong>normal pulse range</strong> for adults, factors like fitness and age play a significant role. Use our estimator to see where your pulse sits within your demographic baseline.
 				</p>
 
-				<h3 class="text-2xl font-semibold text-ink mt-12 mb-4">Why Use the MyNormalBP Estimator?</h3>
-				<p class="text-body mb-6">
-					Instead of relying on generic charts, our platform provides a personalized look at your <strong>normal BP</strong> and heart rate. By inputting your age, sex, height, and weight, you receive a <strong>normal bp range</strong> based on populations similar to you. This "dataset-driven" approach offers more context than a simple "one size fits all" number.
-				</p>
-
-				<div class="mt-12 p-6 bg-canvas-soft rounded-lg border border-hairline">
+				<div class="mt-12 p-6 bg-canvas-soft-2/50 backdrop-blur-sm rounded-lg border border-hairline">
 					<p class="text-sm text-mute leading-relaxed italic">
-						<strong>Medical Disclaimer:</strong> While knowing your <strong>normal BP range</strong> and pulse is helpful, this tool is for educational purposes. Always consult with a healthcare professional for a formal diagnosis or medical advice regarding your cardiovascular health.
+						<strong>Empathetic Advisory:</strong> These estimations are for educational context only. Cardiovascular health is complex, and data can never replace the expert diagnostic judgment of your primary care physician.
 					</p>
 				</div>
 			</div>
@@ -155,12 +147,13 @@ const jsonLd = {
 	</section>
 
 	<!-- How it works Section -->
-	<section class="py-24 bg-canvas-soft border-b border-hairline reveal">
-		<div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+	<section class="py-24 bg-[#fafafa] border-b border-hairline reveal relative">
+		<div class="absolute inset-0 pattern-grid opacity-[0.2] pointer-events-none"></div>
+		<div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 relative z-10">
 			<div class="max-w-3xl mx-auto">
-				<h2 class="text-3xl font-bold tracking-tight text-ink mb-6 reveal stagger-1">How our estimates work</h2>
+				<h2 class="text-3xl font-bold tracking-tight text-ink mb-6 reveal stagger-1">How our estimations work</h2>
 				<p class="text-lg text-body mb-8 reveal stagger-2">
-					Unlike generic calculators, MyNormalBP uses validated medical reference populations. We analyze your age, sex, height, and weight to find the statistical normal range based on peer-reviewed studies.
+					We bypass generic "one-size-fits-all" ranges by using <strong>validated medical datasets</strong>. By cross-referencing your age, biological sex, and height against clinical reference populations, we provide a statistical look at what "normal" looks like for someone like you.
 				</p>
 			</div>
 		</div>

@@ -6,33 +6,37 @@ import Layout from '../layouts/Layout.astro';
 	title="About Us | MyNormalBP" 
 	description="Learn about MyNormalBP, our mission to provide research-backed cardiovascular health data, and the team behind our blood pressure estimation tools."
 >
-	<div class="max-w-3xl mx-auto px-4 md:px-6 lg:px-8 py-16 md:py-24">
-		<h1 class="text-4xl md:text-5xl font-bold tracking-tight text-ink mb-8 reveal stagger-1">About MyNormalBP</h1>
+	<div class="relative overflow-hidden">
+		<div class="absolute inset-0 pattern-grid opacity-[0.25] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none"></div>
 		
-		<div class="prose prose-slate max-w-none reveal stagger-2">
-			<p class="text-lg text-body mb-6">
-				MyNormalBP was founded with a single mission: to provide transparent, research-backed cardiovascular health data to the public. In a world of generic "120/80" advice, we recognize that healthy vitals are personal and vary across the human lifespan.
-			</p>
-
-			<h2 class="text-2xl font-semibold text-ink mt-12 mb-4 reveal stagger-1">Our Mission</h2>
-			<p class="text-body mb-6 reveal stagger-2">
-				We aim to bridge the gap between complex medical datasets and everyday health tracking. By utilizing peer-reviewed clinical data, we provide statistical ranges for normal blood pressure and pulse from age 0 to 100, helping individuals and caregivers understand their cardiovascular health in context.
-			</p>
-
-			<h2 class="text-2xl font-semibold text-ink mt-12 mb-4 reveal stagger-1">Data Integrity</h2>
-			<p class="text-body mb-6 reveal stagger-2">
-				Our estimator is not a random algorithm. It is built on validated reference populations and peer-reviewed studies. We believe that access to high-quality health data is a fundamental right, and we are committed to keeping our platform free, accessible, and evidence-based.
-			</p>
-
-			<h2 class="text-2xl font-semibold text-ink mt-12 mb-4 reveal stagger-1">Our Approach</h2>
-			<p class="text-body mb-6 reveal stagger-2">
-				Unlike many health calculators that sell your data or push supplements, MyNormalBP is built for transparency. We provide clear <a href="/docs/sources">data sources</a> and conduct regular <a href="/docs/data-audit">data audits</a> to ensure our estimates remain as accurate as possible.
-			</p>
-
-			<div class="mt-12 p-6 bg-canvas-soft rounded-lg border border-hairline reveal stagger-3">
-				<p class="text-sm text-mute leading-relaxed italic">
-					<strong>Note:</strong> MyNormalBP is an educational tool. We are not doctors, and our estimates should never replace professional medical advice, diagnosis, or treatment.
+		<div class="max-w-3xl mx-auto px-4 md:px-6 lg:px-8 py-16 md:py-24 relative z-10">
+			<h1 class="text-4xl md:text-5xl font-bold tracking-tight text-black mb-8 reveal stagger-1">Bridging the clinical data gap</h1>
+			
+			<div class="prose prose-slate max-w-none reveal stagger-2">
+				<p class="text-lg text-gray-600 mb-6 font-medium">
+					MyNormalBP was founded on a simple principle: you have a right to understand your vitals in context. In an era of generic "120/80" advice, we provide the **clinical context** necessary to understand how cardiovascular health actually evolves across the human lifespan.
 				</p>
+
+				<h2 class="text-2xl font-bold text-black mt-12 mb-4 reveal stagger-1">Our Core Mission</h2>
+				<p class="text-gray-600 mb-6 reveal stagger-2">
+					We empower individuals and clinicians with transparent, research-backed datasets. By utilizing peer-reviewed clinical data, we provide statistical benchmarks for blood pressure and pulse from birth to age 100+, transforming complex medical research into **actionable health context**.
+				</p>
+
+				<h2 class="text-2xl font-bold text-black mt-12 mb-4 reveal stagger-1">Radical Data Integrity</h2>
+				<p class="text-gray-600 mb-6 reveal stagger-2">
+					Our estimator is not a closed-box algorithm. It is a direct application of validated reference populations and peer-reviewed studies. We believe health data should be **evidence-based and accessible**, which is why we maintain detailed <a href="/docs/sources" class="text-black font-semibold underline decoration-gray-300 underline-offset-4 hover:decoration-black transition-all">source logs</a> and perform regular <a href="/docs/data-audit" class="text-black font-semibold underline decoration-gray-300 underline-offset-4 hover:decoration-black transition-all">clinical audits</a>.
+				</p>
+
+				<h2 class="text-2xl font-bold text-black mt-12 mb-4 reveal stagger-1">Our Transparent Approach</h2>
+				<p class="text-gray-600 mb-6 reveal stagger-2">
+					Unlike commercial health tools that monetize your personal data, MyNormalBP is built for pure transparency. We don't sell supplements, and we don't store your vitals. We provide the data, the sources, and the context—nothing else.
+				</p>
+
+				<div class="mt-12 p-8 bg-gray-50 border border-[#eaeaea] rounded-xl reveal stagger-3 shadow-sm">
+					<p class="text-sm text-gray-500 leading-relaxed italic">
+						<strong>Clinical Advisory:</strong> MyNormalBP is an educational reference. Cardiovascular health is highly individualized, and our estimates should never replace the diagnostic judgment or medical advice of a licensed healthcare professional.
+					</p>
+				</div>
 			</div>
 		</div>
 	</div>
