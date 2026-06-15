@@ -1,0 +1,45 @@
+# MyNormalBP - Full Context
+
+MyNormalBP is a technical implementation of validated cardiovascular reference populations. It bridges the gap between raw clinical research and individual health context.
+
+## Estimation Methodology
+
+### Adult Model (13+ Years)
+Derived from NHANES (National Health and Nutrition Examination Survey) population medians and regression modeling.
+- **SBP/DBP Medians:** Baseline values adjusted for age and BMI.
+- **Regression:** SBP increases ~0.56 mmHg per year above age 40 and ~0.47 mmHg per kg/m2 of BMI above 25.
+- **Reference:** CDC / National Health Statistics Reports No. 35.
+
+### Pediatric Model (1-13 Years)
+Aligned with the 2017 AAP (American Academy of Pediatrics) Clinical Practice Guidelines.
+- **Logic:** Based on age, sex, and height-for-age Z-scores.
+- **Hypertension Thresholds:**
+    - Normal: < 90th percentile.
+    - Elevated: 90th to 95th percentile.
+    - Stage 1: 95th to 95th + 12 mmHg.
+    - Stage 2: >= 95th + 12 mmHg.
+
+### Neonatal & Infant Models
+- **Neonates (0-28 days):** Based on gestational age and post-menstrual age (validated NICU datasets).
+- **Infants (1-12 months):** Population averages for healthy growth trajectories.
+
+## Data Transparency
+
+Detailed documentation of our datasets can be found at /docs/sources. Every calculation in our engine is traced back to peer-reviewed studies to ensure clinical integrity.
+
+## Site Map & Key Content
+
+### Home
+The central entry point featuring the interactive BP Calculator. It uses a custom TypeScript engine (`src/utils/bp-engine`) to perform real-time estimations.
+
+### Normal Blood Pressure by Age
+A tabular reference for population medians (50th percentile) across all life stages. It distinguishes between "Typical Adult" and "Population Median" to avoid confusion with clinical "optimal" targets.
+
+### Blood Pressure Percentiles
+Explains the LMS (Lambda-Mu-Sigma) method used for pediatric skewness and the regression logic for adults. It contextualizes "vitals rank" as a health trajectory indicator.
+
+### Pediatric Blood Pressure Chart
+A specialized screening table focused on children, highlighting how height-percentile influences BP benchmarks.
+
+## Clinical Advisory
+MyNormalBP is for educational and informational purposes only. It is not a substitute for professional medical advice, diagnosis, or treatment.

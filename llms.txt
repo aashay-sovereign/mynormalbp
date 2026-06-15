@@ -1,0 +1,18 @@
+# MyNormalBP
+
+> Normal Blood Pressure & Pulse Range Checker for ages 0-100.
+
+MyNormalBP provides personalized estimates for healthy blood pressure and resting pulse ranges using validated clinical datasets. It helps users understand how cardiovascular health evolves across the human lifespan.
+
+## Core Services
+
+- [BP Calculator](https://mynormalbp.com/#calculator): Personalized BP and pulse range estimation based on age, sex, height, and weight.
+- [Age Chart](https://mynormalbp.com/normal-blood-pressure-by-age): Statistical overview of typical BP ranges from birth through 100+ years.
+- [Percentiles](https://mynormalbp.com/blood-pressure-percentiles): Explanation of how vitals rank relative to population distributions.
+- [Pediatric Chart](https://mynormalbp.com/pediatric-blood-pressure-chart): Specific BP benchmarks for children based on AAP 2017 guidelines.
+
+## Documentation
+
+- [Data Sources](https://mynormalbp.com/docs/sources): Detailed logs of the clinical datasets used (NHANES, AAP, CDC).
+- [Data Audit](https://mynormalbp.com/docs/data-audit): Verification procedures and clinical alignment logs.
+- [Medical Disclaimer](https://mynormalbp.com/disclaimer): Essential context on the educational nature of the tool.

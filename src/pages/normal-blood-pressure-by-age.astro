@@ -14,8 +14,8 @@ const tableData = [
   { age: 'Infant (6 Months)', systolic: 91, diastolic: 52, category: '<span class="px-sp-xs py-0.5 bg-canvas-soft border border-hairline rounded-full text-xs">Infant</span>' },
   { age: 'Toddler (3 Years)', systolic: 100, diastolic: 59, category: '<span class="px-sp-xs py-0.5 bg-canvas-soft border border-hairline rounded-full text-xs">Pediatric</span>' },
   { age: 'Child (10 Years)', systolic: 111, diastolic: 72, category: '<span class="px-sp-xs py-0.5 bg-canvas-soft border border-hairline rounded-full text-xs">Pediatric</span>' },
-  { age: 'Adult (18-39)', systolic: 119, diastolic: 75, category: '<span class="px-sp-xs py-0.5 bg-green-50 border border-green-100 text-green-700 rounded-full text-xs">Optimal</span>' },
-  { age: 'Senior (60+)', systolic: 133, diastolic: 76, category: '<span class="px-sp-xs py-0.5 bg-amber-50 border border-amber-100 text-amber-700 rounded-full text-xs">Age-Adjusted</span>' }
+  { age: 'Adult (18-39)', systolic: 119, diastolic: 75, category: '<span class="px-sp-xs py-0.5 bg-green-50 border border-green-100 text-green-700 rounded-full text-xs">Typical Adult</span>' },
+  { age: 'Senior (60+)', systolic: 133, diastolic: 76, category: '<span class="px-sp-xs py-0.5 bg-amber-50 border border-amber-100 text-amber-700 rounded-full text-xs">Population Median</span>' }
 ];
 ---
 
@@ -24,9 +24,9 @@ const tableData = [
 	description="Comprehensive chart of normal blood pressure from age 0 to 100. Includes normal BP ranges for infants, children, adults, and seniors based on validated clinical data."
 >
 	<div class="max-w-7xl mx-auto px-sp-lg py-16 md:py-24 lg:py-32">
-		<h1 class="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-ink mb-sp-md reveal stagger-1">Normal Blood Pressure by Age Chart (0 - 100 Years)</h1>
+		<h1 class="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-ink mb-sp-md reveal stagger-1">Normal Blood Pressure by Age Chart</h1>
 		<p class="text-lg md:text-xl text-body max-w-3xl leading-relaxed mb-sp-2xl reveal stagger-2">
-			Blood pressure changes significantly across the human lifespan. Whether you are looking for infant vitals or the <strong>normal BP of a 100-year-old</strong>, this chart provides a clinical overview of the entire human lifespan from age 0 to 100.
+			Blood pressure changes significantly across the human lifespan. This chart provides a statistical overview of <strong>typical blood pressure ranges</strong> from birth through adulthood based on population datasets.
 		</p>
 
 		<div class="space-y-sp-3xl reveal stagger-3">
@@ -40,9 +40,9 @@ const tableData = [
 					</p>
 				</div>
 				<div class="space-y-sp-md reveal stagger-2">
-					<h2 class="text-xl font-bold">Why the range matters</h2>
+					<h2 class="text-xl font-bold">Median values vs. Personal targets</h2>
 					<p class="text-sm text-body leading-relaxed">
-						A single reading is rarely sufficient for a diagnosis. Doctors look at trends over time. MyNormalBP helps you understand where you sit relative to the population median, but your personal "ideal" may vary based on your medical history.
+						The values above represent <strong>population medians</strong> (the 50th percentile). While these give a helpful benchmark of what is typical for a certain age, they are not necessarily the clinical target for your specific health situation. Doctors often aim for readings below 120/80 regardless of age to minimize cardiovascular risk.
 					</p>
 				</div>
 			</div>

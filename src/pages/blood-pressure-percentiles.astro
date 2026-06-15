@@ -22,20 +22,20 @@ const lmsFormula = "Z = ((X/M)^L - 1) / (L * S)";
 					<div class="p-sp-lg bg-canvas-soft border border-hairline rounded-md border-glow">
 						<h3 class="text-sm font-bold mb-sp-xs">Common Benchmarks:</h3>
 						<ul class="list-none p-0 flex flex-col gap-sp-xs text-xs text-mute">
-							<li><span class="text-ink font-semibold">50th:</span> The population median (Expected).</li>
+							<li><span class="text-ink font-semibold">50th:</span> The population median (Typical).</li>
 							<li><span class="text-ink font-semibold">90th:</span> Threshold for "Elevated" blood pressure.</li>
 							<li><span class="text-ink font-semibold">95th:</span> Threshold for Stage 1 Hypertension in children.</li>
 						</ul>
 					</div>
 				</div>
 				<div class="space-y-sp-md reveal-visible stagger-2">
-					<h2 class="text-2xl font-bold">The LMS Calculation Method</h2>
+					<h2 class="text-2xl font-bold">Calculation Methods</h2>
 					<p class="text-sm text-body leading-relaxed">
-						Medical researchers use the LMS method (Lambda-Mu-Sigma) to account for the natural skewness in human biological data. This ensures that the calculated percentiles accurately reflect the population's distribution.
+						We use age-appropriate statistical models. For children, the <strong>LMS method</strong> (Lambda-Mu-Sigma) accounts for natural skewness in biological data. For adults, we utilize <strong>population regression models</strong> derived from NHANES datasets to estimate where a reading sits relative to demographic peers.
 					</p>
-					<CodeBlock client:load code={lmsFormula} label="LMS Z-Score Formula" />
+					<CodeBlock client:load code={lmsFormula} label="LMS Z-Score Formula (Pediatric)" />
 					<p class="text-[11px] text-mute stagger-2">
-						This formula converts a raw reading (X) into a Z-score (standard deviation from the mean), which is then mapped to a percentile.
+						This formula converts a pediatric reading into a Z-score, which is then mapped to a percentile. Adult estimations use similar Z-score logic based on regression medians.
 					</p>
 				</div>
 			</section>

@@ -1,46 +1,31 @@
-# Astro Starter Kit: Basics
+# MyNormalBP: Normal Blood Pressure & Pulse Range Checker
 
-```sh
-npm create astro@latest -- --template basics
-```
+MyNormalBP is a comprehensive tool designed to help users understand their cardiovascular health in context. By utilizing validated clinical datasets (NHANES, AAP 2017), it provides personalized estimates for healthy blood pressure and resting pulse ranges across the human lifespan (ages 0-100).
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## 🚀 Key Features
 
-## 🚀 Project Structure
+- **Personalized Estimations:** Cross-references age, sex, height, and weight to provide data-driven vitals benchmarks.
+- **Full Lifespan Support:** Dedicated models for neonates, infants, children, and adults.
+- **Clinical Accuracy:** Uses NHANES regression models for adults and AAP 2017 percentile logic for children.
+- **Transparency:** Detailed source logs and clinical audit documentation.
+- **Privacy Focused:** No personal health data is stored or sold.
 
-Inside of your Astro project, you'll see the following folders and files:
+## 🛠️ Tech Stack
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+- **Framework:** [Astro](https://astro.build)
+- **UI Components:** [Svelte](https://svelte.dev)
+- **Styling:** Vanilla CSS (inspired by Geist design language)
+- **Engine:** Custom TypeScript-based estimation logic (`src/utils/bp-engine`)
 
 ## 🧞 Commands
 
-All commands are run from the root of the project, from a terminal:
+| Command | Action |
+| :--- | :--- |
+| `npm install` | Installs dependencies |
+| `npm run dev` | Starts local dev server at `localhost:4321` |
+| `npm run build` | Build your production site to `./dist/` |
+| `npm run preview` | Preview your build locally |
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## ⚖️ Medical Disclaimer
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Cardiovascular health is complex and individualized. The estimations provided by MyNormalBP are for educational context only and should never replace the expert diagnostic judgment of a primary care physician.
