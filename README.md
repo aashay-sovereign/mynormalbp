@@ -24,7 +24,8 @@ MyNormalBP is a comprehensive tool designed to help users understand their cardi
 | `npm install` | Installs dependencies |
 | `npm run dev` | Starts local dev server at `localhost:4321` |
 | `npm run build` | Build your production site to `./dist/` |
-| `npm run preview` | Preview your build locally |
+| `npm run preview` | Preview your build locally with Wrangler |
+| `npm run deploy` | Build and deploy to Cloudflare Workers |
 
 ## ⚖️ Medical Disclaimer
 
