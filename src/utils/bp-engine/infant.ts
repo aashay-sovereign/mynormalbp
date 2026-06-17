@@ -26,7 +26,7 @@ export function estimateInfantBP(monthsOld: number): BPResult {
   return {
     systolicRange: [Math.round(sbp - 6), Math.round(sbp + 6)],
     diastolicRange: [Math.round(dbp - 5), Math.round(dbp + 5)],
-    confidence: 'Moderate',
+    reliability: 'Reliable',
     method: 'Interpolated population percentiles (Dionne et al. 2012)',
     source: 'Dionne et al. (2012)',
     limitations: [

@@ -2,7 +2,7 @@ export interface PulseResult {
   pulseRange: [number, number];
   ageGroup: string;
   bmi: number;
-  confidence: 'High' | 'Medium';
+  reliability: 'Very Reliable' | 'Reliable' | 'Limited Data';
 }
 
 export interface PulseInput {
@@ -88,7 +88,7 @@ export function estimatePulse(input: PulseInput): PulseResult {
     pulseRange: [Math.round(baseMin + adjustment), Math.round(baseMax + adjustment)],
     ageGroup,
     bmi: Math.round(bmi * 10) / 10,
-    confidence: ageInYears >= 19 ? 'High' : 'Medium' // More variability in pediatric resting pulse
+    reliability: ageInYears >= 19 ? 'Very Reliable' : 'Reliable' // More variability in pediatric resting pulse
   };
 }
 

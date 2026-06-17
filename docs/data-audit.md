@@ -13,7 +13,7 @@ Every blood pressure value estimated by MyNormalBP is traceable to the records b
 | Day 28 | Term | Median | 80 | 55 | Dionne et al. (2012) |
 
 **Statistical Method:** Direct observation (median) from prospective cohorts.
-**Confidence Level:** High (Consensus across multiple clinical datasets).
+**Reading Reliability:** Very Reliable (Consensus across multiple clinical datasets).
 
 ## 2. Infant Values (1-12 Months)
 
@@ -24,7 +24,7 @@ Every blood pressure value estimated by MyNormalBP is traceable to the records b
 | 12 Months | Percentile | 95 | 54 | 113 | 72 | Dionne et al. (2012) |
 
 **Statistical Method:** Log-normal distribution modeling of pooled infant data.
-**Confidence Level:** Moderate (Data is older but remains the clinical standard in AAP 2017).
+**Reading Reliability:** Reliable (Data is older but remains the clinical standard in AAP 2017).
 
 ## 3. Pediatric Values (1-13 Years)
 
@@ -39,7 +39,7 @@ Pediatric values are calculated dynamically using the **Flynn et al. (2017)** re
 | 10 Years | 50th | Female | 113 | 73 | AAP 2017 Table 4 |
 
 **Statistical Method:** Regression analysis of NHANES 1999-2014 data.
-**Confidence Level:** Very High (Official AAP clinical standard).
+**Reading Reliability:** Very Reliable (Official AAP clinical standard).
 
 ## 4. Adult Values (18+ Years)
 
@@ -53,4 +53,4 @@ Adult values use NHANES population-based percentiles.
 | 60+ | Female | 108 | 134 | 178 | NHSR No. 35 (Table 1) |
 
 **Statistical Method:** Weighted population survey analysis (NHANES).
-**Confidence Level:** High (Representative of U.S. population).
+**Reading Reliability:** Very Reliable (Representative of U.S. population).

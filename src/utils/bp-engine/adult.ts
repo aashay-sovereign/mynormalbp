@@ -33,7 +33,7 @@ export function estimateAdultBP(
   return {
     systolicRange: [Math.round(baseSBP - 12), Math.round(baseSBP + 10)],
     diastolicRange: [Math.round(baseDBP - 8), Math.round(baseDBP + 8)],
-    confidence: 'High',
+    reliability: 'Very Reliable',
     method: 'NHANES population regression and percentile modeling',
     source: 'CDC / National Health Statistics Reports No. 35',
     limitations: [

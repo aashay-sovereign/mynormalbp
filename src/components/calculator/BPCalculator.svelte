@@ -53,6 +53,26 @@
   function formatRange(range: [number, number]) {
     return `${range[0]}–${range[1]}`;
   }
+
+  const getExplanation = $derived(() => {
+    if (!estimation.result || !estimation.pulseResult) return "";
+    
+    const isAdult = ageUnit === 'years' && ageValue >= 18;
+    if (isAdult) {
+      return "These ranges represent the typical healthy blood pressure and pulse for an adult of your age and body composition based on clinical population data.";
+    } else {
+      const group = estimation.pulseResult.ageGroup.toLowerCase();
+      return `These ranges represent the typical healthy blood pressure and pulse for a ${group} of this age and size according to pediatric clinical standards.`;
+    }
+  });
+
+  const getNextSteps = $derived(() => {
+    return [
+      "Sit quietly for 5 minutes before taking a measurement.",
+      "Take multiple readings throughout the day for a more accurate average.",
+      "Contact a healthcare professional if your actual readings are consistently outside these estimated ranges."
+    ];
+  });
 </script>
 
 <div id="calculator" class="w-full bg-white border border-hairline rounded-lg shadow-[0px_2px_2px_#0000000a,0px_8px_8px_-8px_#0000000a] overflow-hidden">
@@ -144,56 +164,98 @@
   <div class="bg-canvas-soft border-t border-hairline p-6 md:p-8 relative overflow-hidden min-h-[400px]">
     {#if estimation.result && estimation.pulseResult}
       <div transition:fade={{ duration: 400 }} class="relative z-10 space-y-12">
-        <!-- Blood Pressure Card -->
-        <div class="space-y-8 reveal-visible">
-          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-8">
-            <div class="space-y-2 min-w-0 flex-1">
-              <span class="text-mute text-[10px] font-mono uppercase tracking-[0.2em] block stagger-1">Estimated Healthy BP Range</span>
-              <div class="flex flex-col gap-1">
-                <div class="flex items-baseline gap-2 flex-nowrap overflow-hidden stagger-2">
-                  <span class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-ink tabular-nums whitespace-nowrap">
+        <div class="space-y-10 reveal-visible">
+          <!-- 1. Blood Pressure Result -->
+          <div class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div class="space-y-1">
+                <span class="text-mute text-[10px] font-mono uppercase tracking-[0.2em] block stagger-1">Blood Pressure Result</span>
+                <div class="flex items-baseline gap-2 stagger-2">
+                  <span class="text-3xl md:text-4xl font-bold tracking-tight text-ink tabular-nums whitespace-nowrap">
                     {formatRange(estimation.result.systolicRange)} / {formatRange(estimation.result.diastolicRange)}
                   </span>
-                  <span class="text-body text-sm md:text-base font-medium whitespace-nowrap">mmHg</span>
+                  <span class="text-body text-sm font-medium">mmHg</span>
                 </div>
-                <span class="text-mute text-[11px] font-medium tracking-wide block stagger-3">Systolic / Diastolic</span>
+                <span class="text-mute text-[10px] font-medium tracking-wide block">Systolic / Diastolic Range</span>
               </div>
-            </div>
-            
-            <div class="flex flex-col sm:flex-row lg:flex-col gap-6 sm:gap-12 lg:gap-4 shrink-0 stagger-3">
-              <div class="space-y-1">
-                <span class="text-mute text-[10px] uppercase tracking-wider font-semibold">BP Confidence</span>
+              
+              <div class="flex flex-col gap-1.5 stagger-3">
+                <span class="text-mute text-[10px] uppercase tracking-wider font-semibold">Reading Reliability</span>
                 <div class="flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full {estimation.result.confidence === 'High' ? 'bg-blue-500' : 'bg-amber-500'}"></span>
-                  <span class="text-ink font-semibold text-sm">{estimation.result.confidence}</span>
+                  <span class="w-2 h-2 rounded-full {estimation.result.reliability === 'Very Reliable' ? 'bg-blue-500' : 'bg-amber-500'}"></span>
+                  <span class="text-ink font-semibold text-xs">{estimation.result.reliability}</span>
                 </div>
-              </div>
-              <div class="space-y-1">
-                <span class="text-mute text-[10px] uppercase tracking-wider font-semibold">BP Method</span>
-                <span class="text-ink font-semibold text-sm block">{estimation.result.method}</span>
               </div>
             </div>
           </div>
 
-          <div class="pt-8 border-t border-hairline grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-            <div class="space-y-2">
-              <span class="text-mute text-[10px] font-mono uppercase tracking-wider">BP Primary Source</span>
-              <p class="text-[13px] text-ink font-medium leading-relaxed">{estimation.result.source}</p>
-              <a href="/docs/sources" class="text-link hover:text-link-deep text-[13px] font-semibold inline-flex items-center gap-1 no-underline group">
-                View data audit log <span class="text-mute group-hover:translate-x-1 transition-transform inline-block">→</span>
+          <!-- 2. Pulse Result -->
+          <div class="space-y-4 pt-8 border-t border-hairline">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div class="space-y-1">
+                <span class="text-mute text-[10px] font-mono uppercase tracking-[0.2em] block stagger-1">Pulse Result</span>
+                <div class="flex items-baseline gap-2 stagger-2">
+                  <span class="text-3xl md:text-4xl font-bold tracking-tight text-ink tabular-nums whitespace-nowrap">
+                    {estimation.pulseResult.pulseRange[0]}–{estimation.pulseResult.pulseRange[1]}
+                  </span>
+                  <span class="text-body text-sm font-medium">BPM</span>
+                </div>
+                <span class="text-mute text-[10px] font-medium tracking-wide block">Normal Resting Range</span>
+              </div>
+
+              <div class="flex flex-col gap-1.5 stagger-3">
+                <span class="text-mute text-[10px] uppercase tracking-wider font-semibold">Reading Reliability</span>
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full {estimation.pulseResult.reliability === 'Very Reliable' ? 'bg-blue-500' : 'bg-amber-500'}"></span>
+                  <span class="text-ink font-semibold text-xs">{estimation.pulseResult.reliability}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Reading Explanation -->
+          <div class="space-y-3 pt-8 border-t border-hairline">
+            <span class="text-mute text-[10px] font-mono uppercase tracking-[0.2em] block">What This Means</span>
+            <p class="text-[14px] text-body leading-relaxed max-w-2xl">
+              {getExplanation()}
+            </p>
+          </div>
+
+          <!-- 4. Recommended Next Steps -->
+          <div class="space-y-3 pt-8 border-t border-hairline">
+            <span class="text-mute text-[10px] font-mono uppercase tracking-[0.2em] block">What You Can Do Next</span>
+            <ul class="space-y-2">
+              {#each getNextSteps() as step}
+                <li class="text-[13px] text-body flex items-start gap-2.5">
+                  <span class="mt-1.5 w-1.5 h-1.5 bg-hairline-strong rounded-full shrink-0"></span>
+                  {step}
+                </li>
+              {/each}
+            </ul>
+          </div>
+
+          <!-- Simplified Info Panel -->
+          <div class="pt-10 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="space-y-3">
+              <span class="text-mute text-[10px] font-mono uppercase tracking-wider">Primary Source & Method</span>
+              <p class="text-[12px] text-mute leading-relaxed">
+                Calculated using {estimation.result.method}. Data sourced from {estimation.result.source}.
+              </p>
+              <a href="/docs/sources" class="text-link hover:text-link-deep text-[12px] font-semibold inline-flex items-center gap-1 no-underline group">
+                View data audit log <span class="group-hover:translate-x-1 transition-transform inline-block">→</span>
               </a>
             </div>
-            
+
             {#if estimation.result.limitations}
-              <div transition:slide={{ duration: 300 }} class="space-y-2 p-4 bg-white rounded-md border border-hairline shadow-sm">
+              <div transition:slide={{ duration: 300 }} class="space-y-3 p-5 bg-white rounded-lg border border-hairline shadow-sm">
                 <h5 class="text-[10px] font-bold text-ink uppercase tracking-wider flex items-center gap-2">
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-amber-500"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                  BP Limitations
+                  Clinical Limitations
                 </h5>
-                <ul class="space-y-1">
+                <ul class="space-y-1.5">
                   {#each estimation.result.limitations as limitation}
                     <li class="text-[11px] text-body leading-normal flex items-start gap-2">
-                      <span class="mt-1 w-1 h-1 bg-mute rounded-full shrink-0"></span>
+                      <span class="mt-1.5 w-1 h-1 bg-mute rounded-full shrink-0"></span>
                       {limitation}
                     </li>
                   {/each}
@@ -201,43 +263,18 @@
               </div>
             {/if}
           </div>
-        </div>
 
-        <!-- Pulse Card -->
-        <div class="pt-12 border-t border-hairline space-y-8 reveal-visible">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div class="space-y-2 min-w-0">
-              <span class="text-mute text-[10px] font-mono uppercase tracking-[0.2em] block">Normal Pulse Range</span>
-              <div class="flex items-baseline gap-2 flex-nowrap overflow-hidden">
-                <span class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-ink tabular-nums whitespace-nowrap">
-                  {estimation.pulseResult.pulseRange[0]}–{estimation.pulseResult.pulseRange[1]}
-                </span>
-                <span class="text-body text-sm sm:text-base font-medium whitespace-nowrap">bpm</span>
-              </div>
-            </div>
-            
-            <div class="flex gap-8">
-              <div class="space-y-1">
-                <span class="text-mute text-[10px] uppercase tracking-wider font-semibold">Age Group</span>
-                <span class="text-ink font-semibold text-sm block">{estimation.pulseResult.ageGroup}</span>
-              </div>
-              <div class="space-y-1">
-                <span class="text-mute text-[10px] uppercase tracking-wider font-semibold">Calculated BMI</span>
-                <span class="text-ink font-semibold text-sm block">{estimation.pulseResult.bmi}</span>
-              </div>
-            </div>
+          <!-- Medical Support Section -->
+          <div class="reveal-visible stagger-5 pt-4">
+            <MedicalSupportSection />
           </div>
 
-          <div class="p-4 bg-white/50 rounded-md border border-hairline border-dashed">
-            <p class="text-[11px] text-mute leading-relaxed italic">
-              <strong>Medical Disclaimer:</strong> This pulse range is an estimate based on age, gender, and body composition. Actual resting heart rate may vary because of fitness level, medications, illness, stress, sleep, caffeine intake, and other factors. This tool is for educational purposes only and is not medical advice.
+          <!-- 5. Educational Disclaimer -->
+          <div class="pt-12 mt-12 border-t border-hairline text-center">
+            <p class="text-[11px] text-mute leading-relaxed italic max-w-xl mx-auto">
+              This tool provides general educational information and is not a medical diagnosis. Consult a healthcare professional for medical advice.
             </p>
           </div>
-        </div>
-
-        <!-- Medical Support Section -->
-        <div class="reveal-visible stagger-5">
-          <MedicalSupportSection />
         </div>
       </div>
     {:else}

@@ -1,7 +1,7 @@
 export interface BPResult {
   systolicRange: [number, number];
   diastolicRange: [number, number];
-  confidence: 'High' | 'Moderate' | 'Low';
+  reliability: 'Very Reliable' | 'Reliable' | 'Limited Data';
   source: string;
   method: string;
   limitations?: string[];
@@ -22,7 +22,7 @@ export function estimateNeonatalBP(
       return {
         systolicRange: [60, 70],
         diastolicRange: [40, 50],
-        confidence: 'High',
+        reliability: 'Very Reliable',
         method: 'Median observation (Kent et al. 2007)',
         source: 'Kent et al. (2007)',
       };
@@ -31,7 +31,7 @@ export function estimateNeonatalBP(
       return {
         systolicRange: [65, 75],
         diastolicRange: [42, 50],
-        confidence: 'High',
+        reliability: 'Very Reliable',
         method: 'Median observation (Kent et al. 2007)',
         source: 'Kent et al. (2007)',
       };
@@ -40,7 +40,7 @@ export function estimateNeonatalBP(
     return {
       systolicRange: [75, 85],
       diastolicRange: [45, 55],
-      confidence: 'Moderate',
+      reliability: 'Reliable',
       method: 'Transition curve (Kent/Dionne)',
       source: 'Kent et al. (2007), Dionne et al. (2012)',
     };
@@ -59,7 +59,7 @@ export function estimateNeonatalBP(
   return {
     systolicRange: [Math.round(sbp - 5), Math.round(sbp + 5)],
     diastolicRange: [Math.round(dbp - 5), Math.round(dbp + 5)],
-    confidence: 'Moderate',
+    reliability: 'Reliable',
     method: 'Zubrow regression formula (1995)',
     source: 'Zubrow et al. (1995)',
     limitations: ['Formula derived from NICU population', 'Accuracy decreases after 14 days of life'],

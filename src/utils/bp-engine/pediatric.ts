@@ -52,7 +52,7 @@ export function estimatePediatricBP(
       Math.round(dbpMean - 1.645 * dbpSigma),
       Math.round(dbpMean + 1.28 * dbpSigma)
     ],
-    confidence: 'High',
+    reliability: 'Very Reliable',
     method: 'AAP 2017 spline regression (Flynn et al.)',
     source: 'American Academy of Pediatrics (2017) Guidelines',
     limitations: [
