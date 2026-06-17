@@ -284,8 +284,9 @@
       </div>
     {/if}
     
-    <!-- Subtle decoration -->
-    <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-primary/5 to-transparent blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+    <!-- Animated decoration -->
+    <div class="absolute top-0 right-0 w-80 h-80 bg-gradient-to-br from-primary/10 via-violet/5 to-transparent blur-[80px] -translate-y-1/2 translate-x-1/2 pointer-events-none animate-pulse"></div>
+    <div class="absolute bottom-0 left-0 w-64 h-64 bg-gradient-to-tr from-cyan/10 to-transparent blur-[100px] translate-y-1/2 -translate-x-1/2 pointer-events-none opacity-60"></div>
   </div>
 </div>
 

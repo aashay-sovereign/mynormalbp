@@ -157,13 +157,14 @@
     left: -50%;
     width: 200%;
     height: 200%;
-    background: radial-gradient(circle at 50% 50%, rgba(0, 112, 243, 0.06) 0%, transparent 30%),
-                radial-gradient(circle at 80% 20%, rgba(121, 40, 202, 0.06) 0%, transparent 30%),
-                radial-gradient(circle at 20% 80%, rgba(80, 227, 194, 0.06) 0%, transparent 30%);
-    filter: blur(80px);
+    background: radial-gradient(circle at 50% 50%, rgba(0, 112, 243, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 80% 20%, rgba(121, 40, 202, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 20% 80%, rgba(80, 227, 194, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 70% 60%, rgba(245, 166, 35, 0.08) 0%, transparent 30%);
+    filter: blur(100px);
     z-index: 0;
     pointer-events: none;
-    animation: mesh-rotate 45s linear infinite;
+    animation: mesh-rotate 35s linear infinite;
   }
 
   @keyframes mesh-rotate {
