@@ -1,0 +1,68 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/shared/Breadcrumbs.astro';
+
+const articles = [
+  {
+    title: "What Is Blood Pressure?",
+    description: "Understand the force behind your circulation and what the numbers mean.",
+    href: "/learn/what-is-blood-pressure"
+  },
+  {
+    title: "What Is Pulse Rate?",
+    description: "Learn about your heart rate, normal ranges, and what it indicates about your health.",
+    href: "/learn/what-is-pulse-rate"
+  },
+  {
+    title: "How To Measure Blood Pressure Correctly",
+    description: "A step-by-step guide to getting accurate readings at home.",
+    href: "/learn/how-to-measure-blood-pressure-correctly"
+  },
+  {
+    title: "Blood Pressure vs Pulse Rate",
+    description: "Discover the differences between these two vital signs and how they relate.",
+    href: "/learn/blood-pressure-vs-pulse-rate"
+  },
+  {
+    title: "Why Blood Pressure Changes Throughout The Day",
+    description: "Explore the factors that cause your readings to fluctuate naturally.",
+    href: "/learn/why-blood-pressure-changes-throughout-the-day"
+  }
+];
+---
+
+<Layout 
+  title="Learn About Blood Pressure & Pulse Rate | MyNormalBP Educational Hub"
+  description="Explore our educational guides to understand blood pressure, pulse rates, and how to monitor your cardiovascular health effectively."
+>
+  <div class="py-16 md:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+      <Breadcrumbs items={[]} />
+      
+      <div class="max-w-3xl mb-16">
+        <h1 class="text-4xl md:text-6xl font-extrabold tracking-tighter text-black leading-[1.1] mb-6">
+          Educational Resource Center
+        </h1>
+        <p class="text-xl text-body leading-relaxed">
+          Evidence-based guides to help you understand your vital signs and take control of your cardiovascular health.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {articles.map(article => (
+          <a href={article.href} class="group block p-8 bg-white border border-hairline rounded-xl shadow-sm hover:border-hairline-strong hover:shadow-md transition-all no-underline">
+            <h2 class="text-xl font-bold text-ink mb-3 group-hover:text-primary transition-colors">
+              {article.title}
+            </h2>
+            <p class="text-body text-sm leading-relaxed mb-6">
+              {article.description}
+            </p>
+            <span class="text-link text-sm font-semibold flex items-center gap-1 group-hover:underline">
+              Read article <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</Layout>

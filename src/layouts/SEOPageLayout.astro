@@ -1,0 +1,60 @@
+---
+import Layout from './Layout.astro';
+import FAQ from '../components/shared/FAQ.svelte';
+import RelatedResources from '../components/shared/RelatedResources.svelte';
+import TrustSignals from '../components/shared/TrustSignals.svelte';
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  subheading?: string;
+  faqs?: Array<{ question: string; answer: string }>;
+}
+
+const { title, description, heading, subheading, faqs = [] } = Astro.props;
+
+const jsonLd = faqs.length > 0 ? {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(faq => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.answer.replace(/<\/?[^>]+(>|$)/g, "")
+    }
+  }))
+} : null;
+---
+
+<Layout {title} {description}>
+  {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+
+  <div class="py-16 md:py-24 bg-white reveal">
+    <div class="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
+      <div class="space-y-6 mb-16">
+        <h1 class="text-4xl md:text-5xl font-extrabold tracking-tighter text-black leading-[1.1]">
+          {heading}
+        </h1>
+        {subheading && <p class="text-xl text-body leading-relaxed">{subheading}</p>}
+      </div>
+
+      <div class="prose prose-slate max-w-none text-body text-lg leading-relaxed space-y-8">
+        <slot />
+      </div>
+
+      <!-- Features integrated into the SEO page -->
+      <TrustSignals client:load />
+      
+      {faqs.length > 0 && (
+        <div class="mt-24">
+          <h2 class="text-3xl font-bold tracking-tight text-ink mb-8">Frequently Asked Questions</h2>
+          <FAQ client:load {faqs} />
+        </div>
+      )}
+
+      <RelatedResources />
+    </div>
+  </div>
+</Layout>

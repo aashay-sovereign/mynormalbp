@@ -1,0 +1,34 @@
+---
+import SEOPageLayout from '../layouts/SEOPageLayout.astro';
+
+const faqs = [
+  {
+    question: "What is considered normal blood pressure for men?",
+    answer: "For most adult men, a normal blood pressure reading is less than 120/80 mmHg. However, BP can vary based on age and lifestyle factors."
+  },
+  {
+    question: "How does age affect blood pressure in men?",
+    answer: "As men age, their systolic blood pressure tends to increase due to the gradual stiffening of major arteries."
+  }
+];
+---
+
+<SEOPageLayout
+  title="Normal Blood Pressure for Men: Range by Age Guide | MyNormalBP"
+  description="Learn about the healthy blood pressure ranges for men of all ages. Understand what factors influence male cardiovascular health."
+  heading="Normal Blood Pressure for Men"
+  subheading="A comprehensive guide to healthy BP ranges across every stage of a man's life."
+  faqs={faqs}
+>
+  <section>
+    <h2>Understanding Male Cardiovascular Health</h2>
+    <p>
+      Men often face different cardiovascular risks than women. Factors such as lifestyle, stress levels, and genetic predisposition play a significant role in determining what is "normal" for an individual.
+    </p>
+    
+    <h3>Normal BP Range by Age for Men</h3>
+    <p>
+      While 120/80 is the gold standard, many men find their baseline fluctuates. It's important to track your readings over time to identify your personal normal.
+    </p>
+  </section>
+</SEOPageLayout>

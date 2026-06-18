@@ -30,3 +30,5 @@ MyNormalBP is a comprehensive tool designed to help users understand their cardi
 ## ⚖️ Medical Disclaimer
 
 Cardiovascular health is complex and individualized. The estimations provided by MyNormalBP are for educational context only and should never replace the expert diagnostic judgment of a primary care physician.
+
+

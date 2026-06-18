@@ -1,0 +1,41 @@
+---
+interface Props {
+  items: { label: string; href?: string }[];
+}
+
+const { items } = Astro.props;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": items.map((item, index) => ({
+    "@type": "ListItem",
+    "position": index + 1,
+    "name": item.label,
+    "item": item.href ? new URL(item.href, Astro.site || "https://mynormalbp.com").toString() : undefined
+  }))
+};
+---
+
+<nav aria-label="Breadcrumb" class="flex mb-8">
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <ol class="flex items-center space-x-2 text-[12px] font-medium text-mute">
+    <li>
+      <a href="/" class="hover:text-ink transition-colors no-underline">Home</a>
+    </li>
+    {items.map((item, index) => (
+      <li class="flex items-center space-x-2">
+        <svg class="h-4 w-4 text-hairline-strong" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+        </svg>
+        {item.href ? (
+          <a href={item.href} class="hover:text-ink transition-colors no-underline">
+            {item.label}
+          </a>
+        ) : (
+          <span class="text-ink" aria-current="page">{item.label}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>

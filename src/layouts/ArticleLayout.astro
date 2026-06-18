@@ -1,0 +1,52 @@
+---
+import Layout from './Layout.astro';
+import Breadcrumbs from '../components/shared/Breadcrumbs.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  breadcrumbLabel: string;
+}
+
+const { title, description, breadcrumbLabel } = Astro.props;
+---
+
+<Layout {title} {description}>
+  <div class="py-16 md:py-24 bg-white">
+    <div class="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
+      <Breadcrumbs items={[
+        { label: 'Learn', href: '/learn' },
+        { label: breadcrumbLabel }
+      ]} />
+      
+      <article class="prose prose-slate max-w-none">
+        <h1 class="text-4xl md:text-5xl font-extrabold tracking-tighter text-black leading-[1.1] mb-8">
+          {title}
+        </h1>
+        
+        <div class="text-body text-lg leading-relaxed space-y-8">
+          <slot />
+        </div>
+      </article>
+
+      <!-- Navigation for Learn Section -->
+      <div class="mt-16 pt-8 border-t border-hairline">
+        <h4 class="text- ink font-semibold mb-4">Explore More Articles</h4>
+        <ul class="grid grid-cols-1 md:grid-cols-2 gap-4 list-none p-0">
+          <li>
+            <a href="/learn/what-is-blood-pressure" class="block p-4 bg-canvas-soft border border-hairline rounded-lg no-underline hover:border-hairline-strong transition-colors">
+              <span class="block text-ink font-medium mb-1">What Is Blood Pressure?</span>
+              <span class="text-mute text-[13px]">Understand the basics of cardiovascular health.</span>
+            </a>
+          </li>
+          <li>
+            <a href="/learn/what-is-pulse-rate" class="block p-4 bg-canvas-soft border border-hairline rounded-lg no-underline hover:border-hairline-strong transition-colors">
+              <span class="block text-ink font-medium mb-1">What Is Pulse Rate?</span>
+              <span class="text-mute text-[13px]">Learn what your resting heart rate tells you.</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</Layout>

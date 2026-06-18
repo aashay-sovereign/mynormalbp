@@ -1,0 +1,54 @@
+---
+import LandingPageLayout from '../layouts/LandingPageLayout.astro';
+import DataTable from '../components/ui/DataTable.svelte';
+
+const tableColumns = [
+  { key: 'age', label: 'Age Group' },
+  { key: 'systolic', label: 'Normal Systolic' },
+  { key: 'diastolic', label: 'Normal Diastolic' },
+  { key: 'category', label: 'Classification' }
+];
+
+const tableData = [
+  { age: 'Newborn (0-28 days)', systolic: '60–90', diastolic: '20–60', category: 'Neonatal' },
+  { age: 'Infant (1-12 months)', systolic: '87–105', diastolic: '53–66', category: 'Infant' },
+  { age: 'Toddler (1-2 years)', systolic: '95–105', diastolic: '53–66', category: 'Pediatric' },
+  { age: 'Preschool (3-5 years)', systolic: '95–110', diastolic: '56–70', category: 'Pediatric' },
+  { age: 'School Age (6-13 years)', systolic: '97–120', diastolic: '57–80', category: 'Pediatric' },
+  { age: 'Adolescent (14-18 years)', systolic: '110–131', diastolic: '64–83', category: 'Adolescent' },
+  { age: 'Adult (19-64 years)', systolic: '120 or less', diastolic: '80 or less', category: 'Adult' },
+  { age: 'Senior (65+ years)', systolic: '130-140 or less', diastolic: '80-90 or less', category: 'Senior' }
+];
+---
+
+<LandingPageLayout 
+  title="Normal Blood Pressure Range by Age Chart | MyNormalBP"
+  description="Reference chart for normal blood pressure ranges from infancy to senior years. Understand how age affects your systolic and diastolic readings."
+  h1="Normal Blood Pressure Range by Age"
+  intro="Blood pressure naturally evolves as you move through different stages of life. Use this reference chart to understand the typical healthy ranges for your age group."
+  breadcrumbLabel="BP Range by Age"
+>
+  <div slot="main">
+    <DataTable client:load columns={tableColumns} data={tableData} />
+  </div>
+
+  <div slot="educational" class="space-y-6">
+    <h2 class="text-xl font-bold">Why age matters for BP</h2>
+    <p class="text-sm text-body leading-relaxed">
+      Cardiovascular physiology changes over time. In children, blood pressure increases as they grow in height and weight. In adults, especially as they reach senior years, arteries can become less flexible, often resulting in higher systolic readings.
+    </p>
+    <p class="text-sm text-body leading-relaxed">
+      <a href="/learn/what-is-blood-pressure">Read more about how BP works →</a>
+    </p>
+  </div>
+
+  <div slot="educational" class="space-y-6">
+    <h2 class="text-xl font-bold">Important Considerations</h2>
+    <p class="text-sm text-body leading-relaxed">
+      These ranges are statistical averages for population health. Your individual "normal" may vary based on pre-existing conditions, activity levels, and other health factors. Always prioritize the targets set by your personal physician.
+    </p>
+    <p class="text-sm text-body leading-relaxed">
+      <a href="/learn/how-to-measure-blood-pressure-correctly">How to get accurate readings →</a>
+    </p>
+  </div>
+</LandingPageLayout>

@@ -2,6 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 import BPCalculator from '../components/calculator/BPCalculator.svelte';
 import FAQ from '../components/shared/FAQ.svelte';
+import TrustSignals from '../components/shared/TrustSignals.svelte';
+import RelatedResources from '../components/shared/RelatedResources.svelte';
 
 const faqs = [
   {
@@ -107,7 +109,7 @@ const jsonLd = {
 	</div>
 
 	<!-- SEO Content Section -->
-	<section class="py-24 bg-white border-y border-hairline reveal relative overflow-hidden">
+	<section class="py-24 bg-white border-y border-hairline relative overflow-hidden">
 		<div class="absolute inset-0 pattern-dots opacity-[0.4] [mask-image:linear-gradient(to_bottom,transparent,black,transparent)] pointer-events-none"></div>
 		<div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 relative z-10">
 			<div class="max-w-3xl mx-auto prose prose-slate">
@@ -160,4 +162,9 @@ const jsonLd = {
 	</section>
 
 	<FAQ client:load {faqs} />
+
+	<div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 pb-24">
+		<TrustSignals client:load />
+		<RelatedResources />
+	</div>
 </Layout>

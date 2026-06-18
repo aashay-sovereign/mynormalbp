@@ -5,6 +5,7 @@
   let copied = $state(false);
 
   async function copyToClipboard() {
+    if (typeof navigator === 'undefined' || !navigator.clipboard) return;
     try {
       await navigator.clipboard.writeText(code);
       copied = true;

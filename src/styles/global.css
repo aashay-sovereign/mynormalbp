@@ -104,11 +104,11 @@
 
   /* Reveal system base */
   .reveal {
-    opacity: 0;
-    transform: translateY(16px);
+    opacity: 1;
+    transform: none;
     transition: opacity var(--animation-duration-slow) var(--animation-ease-out),
                 transform var(--animation-duration-slow) var(--animation-ease-out);
-    pointer-events: none;
+    pointer-events: auto;
   }
 
   .reveal-visible {

@@ -4,7 +4,7 @@ import type { Hospital } from './hospital-schema';
  * Configuration for hospital partnerships.
  * Set to true to enable hospital listings.
  */
-export const hospitalPartnersEnabled = false;
+export const hospitalPartnersEnabled = true;
 
 /**
  * Mock data for future hospital partners.

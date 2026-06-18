@@ -4,6 +4,11 @@
   import { UserInputSchema } from '../../utils/bp-engine/schema';
   import { estimatePulse, type PulseResult } from '../../utils/pulse-engine';
   import MedicalSupportSection from './MedicalSupportSection.svelte';
+  import ShareCard from './ShareCard.svelte';
+  import FamilyShareCTA from './FamilyShareCTA.svelte';
+  import HospitalSection from './HospitalSection.svelte';
+  import { analytics } from '../../utils/analytics';
+  import { onMount } from 'svelte';
 
   let ageValue = $state(30);
   let ageUnit = $state<'days' | 'weeks' | 'months' | 'years'>('years');
@@ -11,6 +16,83 @@
   let heightCm = $state(175);
   let weightKg = $state(70);
   let gestationalAgeWeeks = $state(40);
+
+  // History state
+  let history = $state<any[]>([]);
+  let saveStatus = $state<'idle' | 'success'>('idle');
+  let currentLocalDate = $state("");
+
+  onMount(() => {
+    currentLocalDate = new Date().toLocaleDateString();
+    try {
+      const saved = localStorage.getItem('bp_history');
+      if (saved) {
+        history = JSON.parse(saved);
+      }
+    } catch (e) {
+      console.error('Failed to load history from localStorage', e);
+      history = [];
+    }
+  });
+
+  function saveToHistory(sys: string, dia: string, pulse: string) {
+    if (saveStatus === 'success') return;
+
+    const entry = {
+      sys,
+      dia,
+      pulse,
+      date: new Date().toLocaleDateString(),
+      timestamp: Date.now()
+    };
+
+    // Prevent identical duplicates (check sys, dia, pulse)
+    const isDuplicate = history.some(item => 
+      item.sys === entry.sys && 
+      item.dia === entry.dia && 
+      item.pulse === entry.pulse
+    );
+
+    if (isDuplicate) {
+      saveStatus = 'success';
+      setTimeout(() => { saveStatus = 'idle'; }, 2000);
+      return;
+    }
+
+    const newHistory = [entry, ...history].slice(0, 5);
+    history = newHistory;
+    
+    try {
+      localStorage.setItem('bp_history', JSON.stringify(newHistory));
+      saveStatus = 'success';
+      analytics.trackSaveReading({ sys, dia, pulse });
+      setTimeout(() => { saveStatus = 'idle'; }, 2000);
+    } catch (e) {
+      console.error('Failed to save to localStorage', e);
+    }
+  }
+
+  function deleteHistoryItem(timestamp: number) {
+    const newHistory = history.filter(item => item.timestamp !== timestamp);
+    history = newHistory;
+    try {
+      localStorage.setItem('bp_history', JSON.stringify(newHistory));
+    } catch (e) {
+      console.error('Failed to update localStorage after delete', e);
+    }
+  }
+
+  function clearHistory() {
+    if (typeof window !== 'undefined' && confirm('Are you sure you want to clear all history?')) {
+      history = [];
+      try {
+        localStorage.removeItem('bp_history');
+        analytics.trackClearHistory();
+      } catch (e) {
+        console.error('Failed to clear localStorage', e);
+      }
+    }
+  }
 
   const estimation = $derived.by(() => {
     try {
@@ -33,6 +115,7 @@
         heightCm,
         weightKg
       });
+      
       return { result, pulseResult, error: null };
     } catch (e: any) {
       return { 
@@ -40,6 +123,28 @@
         pulseResult: null, 
         error: e.errors?.[0]?.message || "Invalid input" 
       };
+    }
+  });
+
+  // Track result generation once per input set
+  let lastTracked = $state("");
+  $effect(() => {
+    if (estimation.result && estimation.pulseResult) {
+      const sys = formatRange(estimation.result.systolicRange);
+      const dia = formatRange(estimation.result.diastolicRange);
+      const pulse = `${estimation.pulseResult.pulseRange[0]}–${estimation.pulseResult.pulseRange[1]}`;
+      const currentId = `${ageValue}-${sex}-${sys}-${dia}-${pulse}`;
+      
+      if (currentId !== lastTracked) {
+        analytics.trackResultGenerated({
+          age: ageValue,
+          sex,
+          sys,
+          dia,
+          pulse
+        });
+        lastTracked = currentId;
+      }
     }
   });
 
@@ -72,6 +177,16 @@
       "Take multiple readings throughout the day for a more accurate average.",
       "Contact a healthcare professional if your actual readings are consistently outside these estimated ranges."
     ];
+  });
+
+  const normalRangeFeedback = $derived(() => {
+    if (!estimation.result || !estimation.pulseResult) return null;
+    
+    return {
+      title: "Is your reading in normal range?",
+      content: "If your measured blood pressure and pulse are within the ranges shown above, it suggests your cardiovascular vitals are consistent with healthy population averages for your demographic. Continuing healthy habits like regular exercise and a balanced diet helps maintain these levels.",
+      warning: "If your actual readings are consistently higher or lower than these estimated ranges, you should consult a healthcare professional. Do not use this tool to diagnose hypertension or any other medical condition."
+    };
   });
 </script>
 
@@ -157,6 +272,23 @@
           <p class="text-[11px] text-mute italic">Crucial for neonates to determine developmental trajectory.</p>
         </div>
       {/if}
+
+      <div class="pt-4">
+        <button 
+          onclick={() => {
+            if (estimation.result && estimation.pulseResult) {
+              const sys = formatRange(estimation.result.systolicRange);
+              const dia = formatRange(estimation.result.diastolicRange);
+              const pulse = `${estimation.pulseResult.pulseRange[0]}–${estimation.pulseResult.pulseRange[1]}`;
+              saveToHistory(sys, dia, pulse);
+            }
+          }}
+          class="w-full bg-primary text-white h-12 rounded-full font-bold text-[16px] shadow-sm hover:opacity-95 active:scale-[0.98] transition-all disabled:opacity-70"
+          disabled={saveStatus === 'success' || !estimation.result}
+        >
+          {saveStatus === 'success' ? 'Saved to History' : 'Save This Reading'}
+        </button>
+      </div>
     </div>
   </div>
 
@@ -164,117 +296,187 @@
   <div class="bg-canvas-soft border-t border-hairline p-6 md:p-8 relative overflow-hidden min-h-[400px]">
     {#if estimation.result && estimation.pulseResult}
       <div transition:fade={{ duration: 400 }} class="relative z-10 space-y-12">
-        <div class="space-y-10 reveal-visible">
-          <!-- 1. Blood Pressure Result -->
-          <div class="space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div class="space-y-1">
-                <span class="text-mute text-[10px] font-mono uppercase tracking-[0.2em] block stagger-1">Blood Pressure Result</span>
-                <div class="flex items-baseline gap-2 stagger-2">
-                  <span class="text-3xl md:text-4xl font-bold tracking-tight text-ink tabular-nums whitespace-nowrap">
-                    {formatRange(estimation.result.systolicRange)} / {formatRange(estimation.result.diastolicRange)}
-                  </span>
-                  <span class="text-body text-sm font-medium">mmHg</span>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div class="lg:col-span-2 space-y-10">
+            <!-- 1. Blood Pressure Result -->
+            <div class="space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div class="space-y-1">
+                  <span class="text-mute text-[10px] font-mono uppercase tracking-[0.2em] block stagger-1">Blood Pressure Result</span>
+                  <div class="flex items-baseline gap-2 stagger-2">
+                    <span class="text-3xl md:text-4xl font-bold tracking-tight text-ink tabular-nums whitespace-nowrap">
+                      {formatRange(estimation.result.systolicRange)} / {formatRange(estimation.result.diastolicRange)}
+                    </span>
+                    <span class="text-body text-sm font-medium">mmHg</span>
+                  </div>
+                  <span class="text-mute text-[10px] font-medium tracking-wide block">Systolic / Diastolic Range</span>
                 </div>
-                <span class="text-mute text-[10px] font-medium tracking-wide block">Systolic / Diastolic Range</span>
-              </div>
-              
-              <div class="flex flex-col gap-1.5 stagger-3">
-                <span class="text-mute text-[10px] uppercase tracking-wider font-semibold">Reading Reliability</span>
-                <div class="flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full {estimation.result.reliability === 'Very Reliable' ? 'bg-blue-500' : 'bg-amber-500'}"></span>
-                  <span class="text-ink font-semibold text-xs">{estimation.result.reliability}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 2. Pulse Result -->
-          <div class="space-y-4 pt-8 border-t border-hairline">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div class="space-y-1">
-                <span class="text-mute text-[10px] font-mono uppercase tracking-[0.2em] block stagger-1">Pulse Result</span>
-                <div class="flex items-baseline gap-2 stagger-2">
-                  <span class="text-3xl md:text-4xl font-bold tracking-tight text-ink tabular-nums whitespace-nowrap">
-                    {estimation.pulseResult.pulseRange[0]}–{estimation.pulseResult.pulseRange[1]}
-                  </span>
-                  <span class="text-body text-sm font-medium">BPM</span>
-                </div>
-                <span class="text-mute text-[10px] font-medium tracking-wide block">Normal Resting Range</span>
-              </div>
-
-              <div class="flex flex-col gap-1.5 stagger-3">
-                <span class="text-mute text-[10px] uppercase tracking-wider font-semibold">Reading Reliability</span>
-                <div class="flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full {estimation.pulseResult.reliability === 'Very Reliable' ? 'bg-blue-500' : 'bg-amber-500'}"></span>
-                  <span class="text-ink font-semibold text-xs">{estimation.pulseResult.reliability}</span>
+                
+                <div class="flex flex-col gap-1.5 stagger-3">
+                  <span class="text-mute text-[10px] uppercase tracking-wider font-semibold">Reading Reliability</span>
+                  <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full {estimation.result.reliability === 'Very Reliable' ? 'bg-blue-500' : 'bg-amber-500'}"></span>
+                    <span class="text-ink font-semibold text-xs">{estimation.result.reliability}</span>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- 3. Reading Explanation -->
-          <div class="space-y-3 pt-8 border-t border-hairline">
-            <span class="text-mute text-[10px] font-mono uppercase tracking-[0.2em] block">What This Means</span>
-            <p class="text-[14px] text-body leading-relaxed max-w-2xl">
-              {getExplanation()}
-            </p>
-          </div>
+            <!-- 2. Pulse Result -->
+            <div class="space-y-4 pt-8 border-t border-hairline">
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div class="space-y-1">
+                  <span class="text-mute text-[10px] font-mono uppercase tracking-[0.2em] block stagger-1">Pulse Result</span>
+                  <div class="flex items-baseline gap-2 stagger-2">
+                    <span class="text-3xl md:text-4xl font-bold tracking-tight text-ink tabular-nums whitespace-nowrap">
+                      {estimation.pulseResult.pulseRange[0]}–{estimation.pulseResult.pulseRange[1]}
+                    </span>
+                    <span class="text-body text-sm font-medium">BPM</span>
+                  </div>
+                  <span class="text-mute text-[10px] font-medium tracking-wide block">Normal Resting Range</span>
+                </div>
 
-          <!-- 4. Recommended Next Steps -->
-          <div class="space-y-3 pt-8 border-t border-hairline">
-            <span class="text-mute text-[10px] font-mono uppercase tracking-[0.2em] block">What You Can Do Next</span>
-            <ul class="space-y-2">
-              {#each getNextSteps() as step}
-                <li class="text-[13px] text-body flex items-start gap-2.5">
-                  <span class="mt-1.5 w-1.5 h-1.5 bg-hairline-strong rounded-full shrink-0"></span>
-                  {step}
-                </li>
-              {/each}
-            </ul>
-          </div>
+                <div class="flex flex-col gap-1.5 stagger-3">
+                  <span class="text-mute text-[10px] uppercase tracking-wider font-semibold">Reading Reliability</span>
+                  <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full {estimation.pulseResult.reliability === 'Very Reliable' ? 'bg-blue-500' : 'bg-amber-500'}"></span>
+                    <span class="text-ink font-semibold text-xs">{estimation.pulseResult.reliability}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-          <!-- Simplified Info Panel -->
-          <div class="pt-10 grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div class="space-y-3">
-              <span class="text-mute text-[10px] font-mono uppercase tracking-wider">Primary Source & Method</span>
-              <p class="text-[12px] text-mute leading-relaxed">
-                Calculated using {estimation.result.method}. Data sourced from {estimation.result.source}.
+            <!-- Normal Range Education (Feature 3) -->
+            {#if normalRangeFeedback}
+              <div class="space-y-4 pt-8 border-t border-hairline p-6 bg-white rounded-lg border border-hairline shadow-sm">
+                <h4 class="text-[16px] font-bold text-ink">{normalRangeFeedback.title}</h4>
+                <p class="text-[14px] text-body leading-relaxed">
+                  {normalRangeFeedback.content}
+                </p>
+                <div class="p-3 bg-amber-50 rounded border border-amber-100">
+                  <p class="text-[12px] text-amber-800 italic">
+                    {normalRangeFeedback.warning}
+                  </p>
+                </div>
+                <p class="text-[11px] text-mute">
+                  "This tool is for informational purposes only and is not medical advice."
+                </p>
+              </div>
+            {/if}
+
+            <!-- 3. Reading Explanation -->
+            <div class="space-y-3 pt-8 border-t border-hairline">
+              <span class="text-mute text-[10px] font-mono uppercase tracking-[0.2em] block">What This Means</span>
+              <p class="text-[14px] text-body leading-relaxed max-w-2xl">
+                {getExplanation()}
               </p>
-              <a href="/docs/sources" class="text-link hover:text-link-deep text-[12px] font-semibold inline-flex items-center gap-1 no-underline group">
-                View data audit log <span class="group-hover:translate-x-1 transition-transform inline-block">→</span>
-              </a>
             </div>
+          </div>
 
-            {#if estimation.result.limitations}
-              <div transition:slide={{ duration: 300 }} class="space-y-3 p-5 bg-white rounded-lg border border-hairline shadow-sm">
-                <h5 class="text-[10px] font-bold text-ink uppercase tracking-wider flex items-center gap-2">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-amber-500"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                  Clinical Limitations
-                </h5>
-                <ul class="space-y-1.5">
-                  {#each estimation.result.limitations as limitation}
-                    <li class="text-[11px] text-body leading-normal flex items-start gap-2">
-                      <span class="mt-1.5 w-1 h-1 bg-mute rounded-full shrink-0"></span>
-                      {limitation}
-                    </li>
+          <!-- Share Card (Feature 1) -->
+          <div class="space-y-6">
+            <ShareCard 
+              sys={formatRange(estimation.result.systolicRange)}
+              dia={formatRange(estimation.result.diastolicRange)}
+              pulse={`${estimation.pulseResult.pulseRange[0]}–${estimation.pulseResult.pulseRange[1]}`}
+              date={currentLocalDate}
+            />
+
+            <!-- History Section (Feature 2) -->
+            {#if history.length > 0}
+              <div class="bg-white border border-hairline rounded-lg p-5 shadow-sm space-y-4">
+                <div class="flex justify-between items-center">
+                  <h5 class="text-[13px] font-bold text-ink">Recent History</h5>
+                  <button 
+                    onclick={clearHistory}
+                    class="text-[11px] text-mute hover:text-error transition-colors"
+                  >
+                    Clear All
+                  </button>
+                </div>
+                <div class="space-y-3">
+                  {#each history as item}
+                    <div class="flex justify-between items-center text-[12px] pb-2 border-b border-hairline last:border-0 last:pb-0 group">
+                      <div>
+                        <p class="font-bold text-ink">{item.sys}/{item.dia} <span class="text-[10px] font-normal text-mute">mmHg</span></p>
+                        <p class="text-mute">{item.pulse} <span class="text-[10px]">BPM</span></p>
+                      </div>
+                      <div class="flex flex-col items-end gap-1">
+                        <span class="text-[10px] text-mute">{item.date}</span>
+                        <button 
+                          onclick={() => deleteHistoryItem(item.timestamp)}
+                          class="opacity-0 group-hover:opacity-100 text-[10px] text-error hover:underline transition-opacity"
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </div>
                   {/each}
-                </ul>
+                </div>
               </div>
             {/if}
           </div>
+        </div>
 
-          <!-- Medical Support Section -->
-          <div class="reveal-visible stagger-5 pt-4">
-            <MedicalSupportSection />
-          </div>
+        <!-- 4. Recommended Next Steps -->
+        <div class="space-y-3 pt-8 border-t border-hairline">
+          <span class="text-mute text-[10px] font-mono uppercase tracking-[0.2em] block">What You Can Do Next</span>
+          <ul class="space-y-2">
+            {#each getNextSteps() as step}
+              <li class="text-[13px] text-body flex items-start gap-2.5">
+                <span class="mt-1.5 w-1.5 h-1.5 bg-hairline-strong rounded-full shrink-0"></span>
+                {step}
+              </li>
+            {/each}
+          </ul>
+        </div>
 
-          <!-- 5. Educational Disclaimer -->
-          <div class="pt-12 mt-12 border-t border-hairline text-center">
-            <p class="text-[11px] text-mute leading-relaxed italic max-w-xl mx-auto">
-              This tool provides general educational information and is not a medical diagnosis. Consult a healthcare professional for medical advice.
+        <!-- Simplified Info Panel -->
+        <div class="pt-10 grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="space-y-3">
+            <span class="text-mute text-[10px] font-mono uppercase tracking-wider">Primary Source & Method</span>
+            <p class="text-[12px] text-mute leading-relaxed">
+              Calculated using {estimation.result.method}. Data sourced from {estimation.result.source}.
             </p>
+            <a href="/docs/sources" class="text-link hover:text-link-deep text-[12px] font-semibold inline-flex items-center gap-1 no-underline group">
+              View data audit log <span class="group-hover:translate-x-1 transition-transform inline-block">→</span>
+            </a>
           </div>
+
+          {#if estimation.result.limitations}
+            <div transition:slide={{ duration: 300 }} class="space-y-3 p-5 bg-white rounded-lg border border-hairline shadow-sm">
+              <h5 class="text-[10px] font-bold text-ink uppercase tracking-wider flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-amber-500"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                Clinical Limitations
+              </h5>
+              <ul class="space-y-1.5">
+                {#each estimation.result.limitations as limitation}
+                  <li class="text-[11px] text-body leading-normal flex items-start gap-2">
+                    <span class="mt-1.5 w-1 h-1 bg-mute rounded-full shrink-0"></span>
+                    {limitation}
+                  </li>
+                {/each}
+              </ul>
+            </div>
+          {/if}
+        </div>
+
+        <!-- Family Share CTA (Feature 4) -->
+        <FamilyShareCTA />
+
+        <!-- Hospital Section (Feature 5) -->
+        <HospitalSection />
+
+        <!-- Medical Support Section -->
+        <div class="reveal-visible stagger-5 pt-4">
+          <MedicalSupportSection />
+        </div>
+
+        <!-- 5. Educational Disclaimer -->
+        <div class="pt-12 mt-12 border-t border-hairline text-center">
+          <p class="text-[11px] text-mute leading-relaxed italic max-w-xl mx-auto">
+            This tool provides general educational information and is not a medical diagnosis. Consult a healthcare professional for medical advice.
+          </p>
         </div>
       </div>
     {:else}

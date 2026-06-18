@@ -1,0 +1,53 @@
+---
+import LandingPageLayout from '../layouts/LandingPageLayout.astro';
+import DataTable from '../components/ui/DataTable.svelte';
+
+const tableColumns = [
+  { key: 'age', label: 'Age Group' },
+  { key: 'range', label: 'Normal Resting Pulse (BPM)' },
+  { key: 'classification', label: 'Classification' }
+];
+
+const tableData = [
+  { age: 'Newborn (0-1 month)', range: '70–190', classification: 'Neonatal' },
+  { age: 'Infant (1-11 months)', range: '80–160', classification: 'Infant' },
+  { age: 'Toddler (1-2 years)', range: '80–130', classification: 'Pediatric' },
+  { age: 'Preschool (3-4 years)', range: '80–120', classification: 'Pediatric' },
+  { age: 'School Age (5-10 years)', range: '70–110', classification: 'Pediatric' },
+  { age: 'Adolescent (11+ years)', range: '60–105', classification: 'Adolescent' },
+  { age: 'Adult (18+ years)', range: '60–100', classification: 'Adult' },
+  { age: 'Athlete', range: '40–60', classification: 'Fit Adult' }
+];
+---
+
+<LandingPageLayout 
+  title="Normal Pulse Rate by Age Chart | MyNormalBP"
+  description="Reference chart for normal resting pulse rates from newborns to adults. Learn what beats per minute (BPM) is healthy for your age group."
+  h1="Normal Pulse Rate by Age"
+  intro="Your resting heart rate is a key indicator of cardiac efficiency. Use this chart to see common normal pulse ranges for different stages of life."
+  breadcrumbLabel="Pulse Rate by Age"
+>
+  <div slot="main">
+    <DataTable client:load columns={tableColumns} data={tableData} />
+  </div>
+
+  <div slot="educational" class="space-y-6">
+    <h2 class="text-xl font-bold">What affects pulse rate?</h2>
+    <p class="text-sm text-body leading-relaxed">
+      Factors like physical fitness, stress levels, medications, and temperature can all influence your pulse. Generally, a lower resting heart rate indicates more efficient heart function and better cardiovascular fitness.
+    </p>
+    <p class="text-sm text-body leading-relaxed">
+      <a href="/learn/what-is-pulse-rate">Read more about how pulse rate works →</a>
+    </p>
+  </div>
+
+  <div slot="educational" class="space-y-6">
+    <h2 class="text-xl font-bold">When to see a doctor</h2>
+    <p class="text-sm text-body leading-relaxed">
+      If your resting pulse is consistently above 100 bpm (tachycardia) or below 60 bpm (bradycardia) and you are not an athlete, you should consult with a healthcare professional to rule out underlying issues.
+    </p>
+    <p class="text-sm text-body leading-relaxed">
+      <a href="/learn/blood-pressure-vs-pulse-rate">Pulse Rate vs Blood Pressure →</a>
+    </p>
+  </div>
+</LandingPageLayout>
