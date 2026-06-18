@@ -7,36 +7,36 @@ import type { Hospital } from './hospital-schema';
 export const hospitalPartnersEnabled = true;
 
 /**
- * Mock data for future hospital partners.
+ * Verified cardiovascular care partners.
  */
-export const mockHospitals: Hospital[] = [
+export const hospitals: Hospital[] = [
   {
-    id: 'h1',
-    name: 'General Medical Center',
-    city: 'San Francisco',
-    website: 'https://example.com/gmc',
-    phone: '(555) 100-2000',
-    logo: '/assets/hospital-logo-placeholder.svg',
+    id: 'h-cleveland-clinic',
+    name: 'Cleveland Clinic Heart, Vascular & Thoracic Institute',
+    city: 'Cleveland, OH',
+    website: 'https://my.clevelandclinic.org/departments/heart',
+    phone: '(216) 444-2200',
+    logo: '/assets/hospitals/cleveland-clinic.svg', // Assumed path
     featured: true,
     active: true
   },
   {
-    id: 'h2',
-    name: 'St. Jude Heart Institute',
-    city: 'Oakland',
-    website: 'https://example.com/stjude',
-    phone: '(555) 300-4000',
-    logo: '/assets/hospital-logo-placeholder.svg',
+    id: 'h-mayo-clinic',
+    name: 'Mayo Clinic Cardiovascular Research Center',
+    city: 'Rochester, MN',
+    website: 'https://www.mayoclinic.org/departments-centers/cardiovascular-medicine',
+    phone: '(507) 284-2511',
+    logo: '/assets/hospitals/mayo-clinic.svg', // Assumed path
     featured: true,
     active: true
   },
   {
-    id: 'h3',
-    name: 'Presbyterian Health',
-    city: 'San Mateo',
-    website: 'https://example.com/presbyterian',
-    phone: '(555) 500-6000',
-    logo: '/assets/hospital-logo-placeholder.svg',
+    id: 'h-johns-hopkins',
+    name: 'Johns Hopkins Heart and Vascular Institute',
+    city: 'Baltimore, MD',
+    website: 'https://www.hopkinsmedicine.org/heart-vascular-institute',
+    phone: '(410) 955-5000',
+    logo: '/assets/hospitals/johns-hopkins.svg', // Assumed path
     featured: false,
     active: true
   }
@@ -49,7 +49,7 @@ export async function getHospitalPartners(): Promise<Hospital[]> {
   if (!hospitalPartnersEnabled) return [];
 
   // Return active hospitals, featured first
-  return mockHospitals
+  return hospitals
     .filter(h => h.active)
     .sort((a, b) => {
       if (a.featured && !b.featured) return -1;

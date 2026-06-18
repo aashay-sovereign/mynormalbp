@@ -3,7 +3,6 @@
   import { estimateBP, type BPResult, type UserInput } from '../../utils/bp-engine';
   import { UserInputSchema } from '../../utils/bp-engine/schema';
   import { estimatePulse, type PulseResult } from '../../utils/pulse-engine';
-  import MedicalSupportSection from './MedicalSupportSection.svelte';
   import ShareCard from './ShareCard.svelte';
   import FamilyShareCTA from './FamilyShareCTA.svelte';
   import HospitalSection from './HospitalSection.svelte';
@@ -178,16 +177,6 @@
       "Contact a healthcare professional if your actual readings are consistently outside these estimated ranges."
     ];
   });
-
-  const normalRangeFeedback = $derived(() => {
-    if (!estimation.result || !estimation.pulseResult) return null;
-    
-    return {
-      title: "Is your reading in normal range?",
-      content: "If your measured blood pressure and pulse are within the ranges shown above, it suggests your cardiovascular vitals are consistent with healthy population averages for your demographic. Continuing healthy habits like regular exercise and a balanced diet helps maintain these levels.",
-      warning: "If your actual readings are consistently higher or lower than these estimated ranges, you should consult a healthcare professional. Do not use this tool to diagnose hypertension or any other medical condition."
-    };
-  });
 </script>
 
 <div id="calculator" class="w-full bg-white border border-hairline rounded-lg shadow-[0px_2px_2px_#0000000a,0px_8px_8px_-8px_#0000000a] overflow-hidden">
@@ -346,30 +335,23 @@
               </div>
             </div>
 
-            <!-- Normal Range Education (Feature 3) -->
-            {#if normalRangeFeedback}
-              <div class="space-y-4 pt-8 border-t border-hairline p-6 bg-white rounded-lg border border-hairline shadow-sm">
-                <h4 class="text-[16px] font-bold text-ink">{normalRangeFeedback.title}</h4>
-                <p class="text-[14px] text-body leading-relaxed">
-                  {normalRangeFeedback.content}
+            <!-- Professional Medical Advice Alert -->
+            <div class="space-y-4 pt-8 border-t border-hairline p-6 bg-amber-50 rounded-lg border border-amber-200 shadow-sm">
+                <h4 class="text-[16px] font-bold text-amber-900 flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-amber-600"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    Important: Seek Professional Medical Advice
+                </h4>
+                <p class="text-[14px] text-amber-900 leading-relaxed">
+                  These estimations are for educational purposes only and cannot replace the expert diagnostic judgment of a physician. Please consult a qualified healthcare professional regarding these results, especially if your readings fall outside typical ranges or you have underlying health concerns.
                 </p>
-                <div class="p-3 bg-amber-50 rounded border border-amber-100">
-                  <p class="text-[12px] text-amber-800 italic">
-                    {normalRangeFeedback.warning}
-                  </p>
-                </div>
-                <p class="text-[11px] text-mute">
+                <p class="text-[11px] text-amber-800 italic">
                   "This tool is for informational purposes only and is not medical advice."
                 </p>
-              </div>
-            {/if}
-
-            <!-- 3. Reading Explanation -->
-            <div class="space-y-3 pt-8 border-t border-hairline">
-              <span class="text-mute text-[10px] font-mono uppercase tracking-[0.2em] block">What This Means</span>
-              <p class="text-[14px] text-body leading-relaxed max-w-2xl">
-                {getExplanation()}
-              </p>
+                
+                <div class="pt-4 border-t border-amber-200 mt-4">
+                    <p class="text-[14px] font-semibold text-amber-900 mb-3">Checking a reading for a parent or grandparent?</p>
+                    <FamilyShareCTA />
+                </div>
             </div>
           </div>
 
@@ -461,16 +443,8 @@
           {/if}
         </div>
 
-        <!-- Family Share CTA (Feature 4) -->
-        <FamilyShareCTA />
-
         <!-- Hospital Section (Feature 5) -->
         <HospitalSection />
-
-        <!-- Medical Support Section -->
-        <div class="reveal-visible stagger-5 pt-4">
-          <MedicalSupportSection />
-        </div>
 
         <!-- 5. Educational Disclaimer -->
         <div class="pt-12 mt-12 border-t border-hairline text-center">
