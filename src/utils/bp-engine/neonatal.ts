@@ -5,6 +5,7 @@ export interface BPResult {
   source: string;
   method: string;
   limitations?: string[];
+  percentileRanking?: string;
 }
 
 /**

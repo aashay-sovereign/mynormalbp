@@ -21,33 +21,99 @@ const tableData = [
 ---
 
 <LandingPageLayout 
-  title="Normal Pulse Rate by Age Chart | MyNormalBP"
-  description="Reference chart for normal resting pulse rates from newborns to adults. Learn what beats per minute (BPM) is healthy for your age group."
-  h1="Normal Pulse Rate by Age"
-  intro="Your resting heart rate is a key indicator of cardiac efficiency. Use this chart to see common normal pulse ranges for different stages of life."
+  title="Normal Resting Pulse Rate by Age Chart | MyNormalBP"
+  description="Reference chart of typical normal resting pulse rates from newborns to adults. Learn what factors affect your resting heart rate (BPM) besides age."
+  h1="Normal Resting Pulse Rate by Age"
+  intro="Your resting heart rate is a key indicator of cardiovascular health. Use this reference chart to see standard resting pulse ranges across different life stages."
   breadcrumbLabel="Pulse Rate by Age"
 >
-  <div slot="main">
+  <div slot="main" class="space-y-8">
+    <!-- Explanatory Warning & Context -->
+    <div class="p-6 bg-canvas-soft border border-hairline rounded-2xl max-w-3xl">
+      <div class="flex flex-col md:flex-row gap-6 items-start justify-between">
+        <div class="space-y-2">
+          <h3 class="text-base font-bold text-ink flex items-center gap-2">
+            <svg class="w-5 h-5 text-primary shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
+            </svg>
+            Important Medical Context
+          </h3>
+          <p class="text-sm text-body leading-relaxed">
+            Age is only one factor affecting resting heart rate. Fitness level, stress, hydration, hormones, caffeine intake, and medications can significantly influence your beats per minute (BPM). <strong>This reference chart shows population averages, not your personalized target range.</strong>
+          </p>
+          <p class="text-sm text-body leading-relaxed">
+            Compare your pulse with context-specific ranges using our personalized tool for an accurate check of your results.
+          </p>
+        </div>
+        <a href="/#calculator" class="inline-flex items-center justify-center bg-primary text-white text-[13px] font-bold px-5 py-2.5 rounded-full hover:opacity-90 transition-all shrink-0 mt-2 md:mt-0 no-underline shadow-sm">
+          BP & Pulse Checker
+        </a>
+      </div>
+    </div>
+
     <DataTable client:load columns={tableColumns} data={tableData} />
+
+    <!-- Internal Cross-Linking -->
+    <div class="pt-8 border-t border-hairline flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div>
+        <h3 class="text-base font-bold text-ink">Looking for blood pressure ranges?</h3>
+        <p class="text-sm text-mute">Understand how typical blood pressure ranges evolve across different age groups.</p>
+      </div>
+      <a href="/normal-blood-pressure-by-age" class="text-sm font-bold text-primary hover:underline flex items-center gap-1 no-underline">
+        View Blood Pressure Chart by Age &rarr;
+      </a>
+    </div>
   </div>
 
-  <div slot="educational" class="space-y-6">
-    <h2 class="text-xl font-bold">What affects pulse rate?</h2>
+  <div slot="educational" class="space-y-4">
+    <h2 class="text-xl font-bold">What is resting pulse & how to measure it?</h2>
     <p class="text-sm text-body leading-relaxed">
-      Factors like physical fitness, stress levels, medications, and temperature can all influence your pulse. Generally, a lower resting heart rate indicates more efficient heart function and better cardiovascular fitness.
+      Your resting pulse rate (or resting heart rate) is the number of times your heart beats per minute (BPM) when you are completely at rest. It is a direct indicator of cardiac efficiency and general cardiovascular fitness.
     </p>
     <p class="text-sm text-body leading-relaxed">
-      <a href="/learn/what-is-pulse-rate">Read more about how pulse rate works →</a>
+      To measure your resting pulse rate accurately, sit quietly for at least 5 to 10 minutes beforehand. Avoid stimulants like caffeine or nicotine for at least an hour before testing. Use your index and middle fingers (not your thumb, which has its own strong pulse) to locate your pulse on your wrist (radial artery) or the side of your neck (carotid artery). Count the beats for a full 60 seconds to get your resting BPM.
+    </p>
+    <p class="text-sm text-body leading-relaxed">
+      <a href="/learn/what-is-pulse-rate">Read more about pulse rate basics →</a>
     </p>
   </div>
 
-  <div slot="educational" class="space-y-6">
-    <h2 class="text-xl font-bold">When to see a doctor</h2>
+  <div slot="educational" class="space-y-4">
+    <h2 class="text-xl font-bold">Key factors that affect pulse rate</h2>
     <p class="text-sm text-body leading-relaxed">
-      If your resting pulse is consistently above 100 bpm (tachycardia) or below 60 bpm (bradycardia) and you are not an athlete, you should consult with a healthcare professional to rule out underlying issues.
+      Although resting pulse rates tend to stabilize as children reach adulthood, individual heart rates fluctuate significantly due to non-age factors:
     </p>
-    <p class="text-sm text-body leading-relaxed">
-      <a href="/learn/blood-pressure-vs-pulse-rate">Pulse Rate vs Blood Pressure →</a>
-    </p>
+    <ul class="text-sm text-body list-disc pl-5 space-y-2 leading-relaxed">
+      <li><strong>Physical Fitness:</strong> Highly conditioned athletes often have resting pulses between 40 and 60 BPM. A stronger heart muscle pumps more blood per beat, reducing the required heart rate.</li>
+      <li><strong>Stress & Anxiety:</strong> Emotional stress activates the sympathetic nervous system, releasing hormones that elevate pulse rate.</li>
+      <li><strong>Hydration & Temp:</strong> Dehydration reduces blood volume, forcing the heart to beat faster to sustain cardiac output. High ambient heat also increases heart rate.</li>
+      <li><strong>Medications & Stimulants:</strong> Stimulants, nicotine, and caffeine raise heart rate, whereas beta-blockers work to lower it.</li>
+    </ul>
+  </div>
+
+  <div slot="educational" class="space-y-4 md:col-span-2">
+    <div class="p-6 bg-canvas border border-hairline rounded-2xl">
+      <h2 class="text-xl font-bold text-ink mb-3">When should you consult a healthcare professional?</h2>
+      <p class="text-sm text-body leading-relaxed mb-4">
+        You should consult with a physician or primary care provider if your resting pulse rate is consistently outside of normal parameters, especially when accompanied by other physical symptoms.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-body">
+        <div class="space-y-1">
+          <h4 class="font-bold text-ink">Tachycardia</h4>
+          <p class="text-xs text-mute">A resting heart rate consistently higher than 100 beats per minute (BPM) should be medically investigated to rule out underlying arrhythmia or systemic issues.</p>
+        </div>
+        <div class="space-y-1">
+          <h4 class="font-bold text-ink">Bradycardia</h4>
+          <p class="text-xs text-mute">A resting heart rate consistently lower than 60 BPM—unless you are an active athlete, have high aerobic fitness, or have been cleared by a doctor—requires assessment.</p>
+        </div>
+        <div class="space-y-1">
+          <h4 class="font-bold text-ink">Warning Symptoms</h4>
+          <p class="text-xs text-mute">If an irregular or unusual pulse is accompanied by lightheadedness, chest pain, palpitations, fluttering, or shortness of breath, seek immediate medical attention.</p>
+        </div>
+      </div>
+      <p class="mt-4 text-xs text-mute italic">
+        <a href="/learn/blood-pressure-vs-pulse-rate" class="no-underline text-primary font-semibold hover:underline">Compare Blood Pressure vs. Pulse Rate →</a>
+      </p>
+    </div>
   </div>
 </LandingPageLayout>

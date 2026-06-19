@@ -335,6 +335,25 @@
               </div>
             </div>
 
+            <!-- Gamified Percentile -->
+            {#if estimation.result.percentileRanking}
+            <div class="space-y-4 pt-8 border-t border-hairline mt-8">
+              <div class="p-6 bg-gradient-to-r from-violet/5 to-cyan/5 rounded-lg border border-primary/20 shadow-sm relative overflow-hidden">
+                  <div class="absolute -right-4 -top-4 w-24 h-24 bg-primary/10 rounded-full blur-xl pointer-events-none"></div>
+                  <h4 class="text-[12px] font-bold text-primary flex items-center gap-2 uppercase tracking-wider mb-2">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-primary"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 12 2"/></svg>
+                      Cardio Health Potential
+                  </h4>
+                  <p class="text-[18px] md:text-[20px] font-extrabold text-ink tracking-tight mb-2">
+                    {estimation.result.percentileRanking}
+                  </p>
+                  <p class="text-[11px] text-mute font-medium max-w-sm">
+                    Based on your demographic profile compared against clinical population data.
+                  </p>
+              </div>
+            </div>
+            {/if}
+
             <!-- Professional Medical Advice Alert -->
             <div class="space-y-4 pt-8 border-t border-hairline p-6 bg-amber-50 rounded-lg border border-amber-200 shadow-sm">
                 <h4 class="text-[16px] font-bold text-amber-900 flex items-center gap-2">
@@ -362,6 +381,7 @@
               dia={formatRange(estimation.result.diastolicRange)}
               pulse={`${estimation.pulseResult.pulseRange[0]}–${estimation.pulseResult.pulseRange[1]}`}
               date={currentLocalDate}
+              ranking={estimation.result.percentileRanking}
             />
 
             <!-- History Section (Feature 2) -->

@@ -20,14 +20,37 @@ const tableData = [
 ---
 
 <Layout 
-	title="Normal Blood Pressure by Age Chart (0 - 100 Years) | MyNormalBP" 
-	description="Comprehensive chart of normal blood pressure from age 0 to 100. Includes normal BP ranges for infants, children, adults, and seniors based on validated clinical data."
+	title="Blood Pressure Reference Chart by Age | MyNormalBP" 
+	description="Consult our comprehensive blood pressure reference chart by age (0-100 years). Learn standard population percentiles and median ranges based on clinical reference data."
 >
 	<div class="max-w-7xl mx-auto px-sp-lg py-16 md:py-24 lg:py-32">
-		<h1 class="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-ink mb-sp-md reveal stagger-1">Normal Blood Pressure by Age Chart</h1>
-		<p class="text-lg md:text-xl text-body max-w-3xl leading-relaxed mb-sp-2xl reveal stagger-2">
+		<h1 class="text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-ink mb-sp-md reveal stagger-1">Blood Pressure Reference Chart by Age</h1>
+		<p class="text-lg md:text-xl text-body max-w-3xl leading-relaxed mb-sp-lg reveal stagger-2">
 			Blood pressure changes significantly across the human lifespan. This chart provides a statistical overview of <strong>typical blood pressure ranges</strong> from birth through adulthood based on population datasets.
 		</p>
+
+		<!-- Explanatory Warning & Context -->
+		<div class="p-6 bg-canvas-soft border border-hairline rounded-2xl mb-12 max-w-3xl reveal stagger-3">
+			<div class="flex flex-col md:flex-row gap-6 items-start justify-between">
+				<div class="space-y-2">
+					<h3 class="text-base font-bold text-ink flex items-center gap-2">
+						<svg class="w-5 h-5 text-primary shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+							<path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
+						</svg>
+						Important Medical Context
+					</h3>
+					<p class="text-sm text-body leading-relaxed">
+						Age is only one factor affecting blood pressure. Other critical indicators include height, weight, biological sex, stress, fitness, and medical history. <strong>This reference chart shows population medians, not your personalized healthy target.</strong>
+					</p>
+					<p class="text-sm text-body leading-relaxed">
+						Compare your reading with custom ranges using our personalized tool for an accurate check of your results.
+					</p>
+				</div>
+				<a href="/#calculator" class="inline-flex items-center justify-center bg-primary text-white text-[13px] font-bold px-5 py-2.5 rounded-full hover:opacity-90 transition-all shrink-0 mt-2 md:mt-0 no-underline shadow-sm">
+					BP & Pulse Checker
+				</a>
+			</div>
+		</div>
 
 		<div class="space-y-sp-3xl reveal stagger-3">
 			<DataTable client:load columns={tableColumns} data={tableData} />
@@ -45,6 +68,17 @@ const tableData = [
 						The values above represent <strong>population medians</strong> (the 50th percentile). While these give a helpful benchmark of what is typical for a certain age, they are not necessarily the clinical target for your specific health situation. Doctors often aim for readings below 120/80 regardless of age to minimize cardiovascular risk.
 					</p>
 				</div>
+			</div>
+
+			<!-- Internal Cross-Linking -->
+			<div class="pt-8 border-t border-hairline flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 reveal stagger-3">
+				<div>
+					<h3 class="text-base font-bold text-ink">Looking for pulse rate ranges?</h3>
+					<p class="text-sm text-mute">Understand how resting heart rate benchmarks change over your lifespan.</p>
+				</div>
+				<a href="/normal-pulse-rate-by-age" class="text-sm font-bold text-primary hover:underline flex items-center gap-1 no-underline">
+					View Pulse Rate Chart by Age &rarr;
+				</a>
 			</div>
 		</div>
 	</div>

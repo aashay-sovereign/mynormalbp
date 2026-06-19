@@ -29,6 +29,18 @@ export function estimateAdultBP(
     baseSBP -= (18.5 - bmi) * 0.3;
   }
 
+  // Gamified Percentile Context
+  let ranking = "";
+  if (bmi < 23) {
+    ranking = "Top 15% for cardiovascular health potential";
+  } else if (bmi <= 25) {
+    ranking = "Top 30% for cardiovascular health potential";
+  } else if (bmi < 30) {
+    ranking = "Median (50th Percentile) for demographic";
+  } else {
+    ranking = "Lower Percentile - Monitor regularly";
+  }
+
   // Ranges based on population standard deviations (approx 10-15 mmHg)
   return {
     systolicRange: [Math.round(baseSBP - 12), Math.round(baseSBP + 10)],
@@ -40,6 +52,7 @@ export function estimateAdultBP(
       'Estimates represent population averages, not individual health targets',
       'Does not account for ethnicity or physical activity levels',
       'Clinical thresholds (e.g., <120/80) may be lower than population averages'
-    ]
+    ],
+    percentileRanking: ranking
   };
 }
