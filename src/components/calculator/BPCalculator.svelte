@@ -6,6 +6,7 @@
   import ShareCard from './ShareCard.svelte';
   import FamilyShareCTA from './FamilyShareCTA.svelte';
   import HospitalSection from './HospitalSection.svelte';
+  import PediatricReport from './PediatricReport.svelte';
   import { analytics } from '../../utils/analytics';
   import { onMount } from 'svelte';
 
@@ -465,6 +466,22 @@
 
         <!-- Hospital Section (Feature 5) -->
         <HospitalSection />
+
+        <!-- Pediatric Report (Phase 2: Parent's Peace of Mind) -->
+        {#if ageUnit !== 'years' || ageValue < 18}
+          <PediatricReport
+            {ageValue}
+            {ageUnit}
+            {sex}
+            systolicRange={estimation.result.systolicRange}
+            diastolicRange={estimation.result.diastolicRange}
+            pulseRange={estimation.pulseResult.pulseRange}
+            reliability={estimation.result.reliability}
+            source={estimation.result.source}
+            method={estimation.result.method}
+            ageGroup={estimation.pulseResult.ageGroup}
+          />
+        {/if}
 
         <!-- 5. Educational Disclaimer -->
         <div class="pt-12 mt-12 border-t border-hairline text-center">
